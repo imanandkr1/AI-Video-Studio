@@ -1,0 +1,64 @@
+{
+  "project_id": "EX-STORY-MAHABHARAT",
+  "title": "Mahabharat Story — 2D Narrator + Rhubarb Lip Sync",
+  "topic": "Mahabharat in Animated Storytelling Style",
+  "visual_style_preset": "animated_storytelling",
+  "format": "short",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "target_duration_sec": 12,
+  "language": "Hinglish",
+  "hook": "Kya aap jaante hain, Mahabharat likhne ke liye Bhagwan Ganesha ne ek aisi shart rakhi thi, jiska tod khud Maharishi Veda Vyasa ne nikala?",
+  "cta": "Aisi saral jaankari ke liye video ko like aur our channel ko subscribe zaroor karein!",
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "section": "Center Hook Presenter",
+      "narration_text": "Kya aap jaante hain, Mahabharat likhne ke liye Bhagwan Ganesha ne ek aisi shart rakhi thi, jiska tod khud Maharishi Veda Vyasa ne nikala?",
+      "voiceover_text": "क्या आप जानते हैं, महाभारत लिखने के लिए भगवान गणेश ने एक ऐसी शर्त रखी थी, जिसका तोड़ खुद महर्षि वेद व्यास ने निकाला?",
+      "visual_prompt": "Temple B-roll backdrop with center 2D talking narrator lip-synced via Rhubarb and golden title header",
+      "visual_type": "b-roll",
+      "asset_path": "05-Visual-Assets/Images/sample/scene_01.png",
+      "presenter_mode": "center",
+      "camera_motion": "dolly_in",
+      "transition_in": "none",
+      "on_screen_text": "MAHABHARAT STORY",
+      "hybrid_overlay": {
+        "type": "title_banner",
+        "title": "MAHABHARAT",
+        "subtitle": "2D Rhubarb Narrator Edition"
+      },
+      "duration_hint_sec": 8.0,
+      "sfx_cue": "ui_pop_crisp"
+    },
+    {
+      "scene_id": "scene_02",
+      "section": "PiP Diagram Transition",
+      "narration_text": "Parampara ke anusar, Ganesha ji bina ruke likhna chahte the. Jawaab me Vyasa ji ne kaha, aap har shlok samajhkar hi likhenge!",
+      "voiceover_text": "परंपरा के अनुसार, गणेश जी बिना रुके लिखना चाहते थे। जवाब में व्यास जी ने कहा, आप हर श्लोक समझकर ही लिखेंगे!",
+      "visual_prompt": "Vyasa-Ganesha artwork with animated comparison card while narrator glides smoothly to bottom-right PiP",
+      "visual_type": "ai-image",
+      "asset_path": "05-Visual-Assets/Images/sample/scene_02.png",
+      "presenter_mode": "pip",
+      "camera_motion": "dolly_in",
+      "transition_in": "smooth_slide_blend",
+      "on_screen_text": "VYASA & GANESHA",
+      "hybrid_overlay": {
+        "type": "comparison_split",
+        "title": "VYASA & GANESHA KI SHART",
+        "items": [
+          {
+            "label": "Ganesha Ji Ki Shart",
+            "detail": "Vyasa ji bina ruke bolte rahenge"
+          },
+          {
+            "label": "Vyasa Ji Ka Tod",
+            "detail": "Aap har shlok samajhkar hi likhenge"
+          }
+        ]
+      },
+      "duration_hint_sec": 7.5,
+      "sfx_cue": "quill_write_soft"
+    }
+  ]
+}

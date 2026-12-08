@@ -1,0 +1,96 @@
+{
+  "id": "cinematic_documentary",
+  "style_number": 1,
+  "skill_name": "cinematic-documentary",
+  "name": "Cinematic Documentary",
+  "short_label": "Netflix-Inspired Documentary",
+  "description": "Premium Netflix-style docuseries look with multi-cut moving B-roll, teal-amber grading, 35mm grain, dynamic camera dolly, light-leak dissolves, minimalist lower-thirds, and sub-bass atmospheric sound design.",
+  "categories": [
+    "history",
+    "mystery",
+    "biography",
+    "science",
+    "documentary",
+    "culture"
+  ],
+  "character_engine": "none",
+  "broll_priority": "high_multi_cut",
+  "cut_interval_sec": [
+    2.5,
+    3.8
+  ],
+  "pacing_rules": {
+    "min_sub_shot_sec": 2.0,
+    "max_sub_shot_sec": 4.0,
+    "prefer_moving_video": true
+  },
+  "camera_rig": {
+    "dolly_push_pct": 0.08,
+    "handheld_amp_px": 5.5,
+    "parallax_fg_mult": 1.8,
+    "dof_blur_radius": 2.0
+  },
+  "color_grade": {
+    "name": "netflix_teal_amber",
+    "brightness": -0.06,
+    "contrast": 1.14,
+    "saturation": 0.9,
+    "shadow_tint_rgb": [
+      14,
+      34,
+      48
+    ],
+    "highlight_tint_rgb": [
+      255,
+      206,
+      148
+    ],
+    "vignette_strength": 0.62,
+    "grain_sigma": 2.4
+  },
+  "atmosphere_fx": {
+    "light_rays": true,
+    "floating_dust": true,
+    "embers": false,
+    "firelight_flicker": true,
+    "drifting_clouds": false,
+    "hud_grid": false
+  },
+  "transition": {
+    "type": "optical_light_leak",
+    "duration_sec": 0.45
+  },
+  "overlay_style": {
+    "mode": "doc_lower_third",
+    "accent_rgb": [
+      228,
+      178,
+      92
+    ],
+    "card_bg_rgb": [
+      10,
+      14,
+      22
+    ],
+    "font_primary": "georgiab.ttf",
+    "font_secondary": "segoeui.ttf"
+  },
+  "subtitle_style": {
+    "font_name": "Georgia",
+    "font_size": 58,
+    "primary_colour": "&H00F4EFE6",
+    "outline_colour": "&H00080B12",
+    "back_colour": "&H90080B12",
+    "border_style": 1,
+    "outline": 3,
+    "shadow": 2,
+    "margin_v": 250
+  },
+  "sfx_profile": {
+    "opening": "doc_sub_boom",
+    "transition": "cinematic_whoosh",
+    "accent": "quill_write_soft",
+    "outro": "warm_chime_cta",
+    "music_gain": 0.16
+  }
+}

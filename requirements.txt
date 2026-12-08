@@ -1,0 +1,21 @@
+# ==============================================================================
+# AI Video Studio v1.0.2 — Python Package Requirements
+# All third-party packages are installed separately by the viewer under their
+# own upstream licenses (NOT bundled in the release archive).
+# ==============================================================================
+
+# CLASS A — REQUIRED (Core Studio compositing, thumbnails, frame buffers)
+pillow>=10.0.0     # MIT-CMU License
+numpy>=1.24.0      # BSD-3-Clause License
+
+# CLASS B / OPTIONAL — TEXT-TO-SPEECH
+# External Online TTS Client (rany2/edge-tts is LGPL-3.0-only; Microsoft Edge
+# Read Aloud consumer endpoint terms REQUIRE USER REVIEW before commercial use —
+# see VOICE-MODEL-LICENSES.md):
+edge-tts>=6.1.0
+
+# Optional Offline Hindi Candidate (Oomni/mithi-v2-flash):
+# Weights & run.py are Apache 2.0, downloaded separately into an isolated env.
+# Note: upstream inference dependencies include phonemizer-fork (GPL-3.0+),
+# espeakng-loader (bundles GPL-3.0+ eSpeak NG), and num2words (LGPL).
+# See README.md and VOICE-MODEL-LICENSES.md before installing.

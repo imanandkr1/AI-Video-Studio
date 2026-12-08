@@ -1,0 +1,52 @@
+{
+  "project_id": "VID-YYYYMMDD-multi-char-story",
+  "title": "Multi-Character Animated Story Short",
+  "topic": "<Story Topic>",
+  "visual_style_preset": "animated_storytelling",
+  "format": "short",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "target_duration_sec": 35,
+  "language": "Hinglish",
+  "hook": "<Curiosity opening hook in Hinglish>",
+  "cta": "<Teamwork punchline & Like/Subscribe>",
+  "characters": {
+    "narrator": { "name": "Narrator", "voice": "siddhant", "off_screen": true },
+    "hero": { "name": "Hero", "sprite_path": "05-Visual-Assets/Characters/<project_id>/hero.png", "voice": "satvik", "base_scale": 0.42, "role_style": "walk_bob" },
+    "buddy": { "name": "Buddy", "sprite_path": "05-Visual-Assets/Characters/<project_id>/buddy.png", "voice": "vasant", "base_scale": 0.44, "role_style": "float_pulse" }
+  },
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "section": "Multi-Character Interaction",
+      "narration_text": "<Full spoken Hinglish text for scene>",
+      "voiceover_text": "<Speech-friendly Devanagari text>",
+      "visual_prompt": "Character-free 2D storybook world backdrop",
+      "visual_type": "ai-image",
+      "asset_path": "05-Visual-Assets/Images/<project_id>/bg_01.png",
+      "presenter_mode": "none",
+      "camera_motion": "static",
+      "transition_in": "none",
+      "on_screen_text": "SCENE HEADING",
+      "hybrid_overlay": {
+        "type": "story_badge",
+        "title": "STORY TITLE",
+        "subtitle": "Multi-Character 2D Puppet Mode"
+      },
+      "stage_cast": [
+        { "speaker_id": "hero", "x_frac": 0.28, "y_frac": 0.78, "entrance": "hop_in", "idle_motion": "walk_bob", "z_order": 2 },
+        { "speaker_id": "buddy", "x_frac": 0.70, "y_frac": 0.74, "entrance": "bounce_pop", "idle_motion": "float_pulse", "z_order": 1 }
+      ],
+      "dialogue": [
+        { "speaker_id": "narrator", "dialogue_text": "<Off-screen intro line>", "audio_file": "06-Voiceover/<project_id>/dialogues/dlg_01_00_narrator.wav", "expression": "neutral", "animation_state": "speaking" },
+        { "speaker_id": "hero", "dialogue_text": "<Hero line>", "audio_file": "06-Voiceover/<project_id>/dialogues/dlg_01_01_hero.wav", "viseme_file": "06-Voiceover/<project_id>/visemes/dlg_01_01_hero.json", "expression": "surprise", "animation_state": "speaking" },
+        { "speaker_id": "buddy", "dialogue_text": "<Buddy reply>", "audio_file": "06-Voiceover/<project_id>/dialogues/dlg_01_02_buddy.wav", "viseme_file": "06-Voiceover/<project_id>/visemes/dlg_01_02_buddy.json", "expression": "happy", "animation_state": "speaking" }
+      ],
+      "animated_props": [
+        { "type": "data_packets", "layer": "background", "count": 4, "speed": 0.6 }
+      ],
+      "duration_hint_sec": 8.0,
+      "sfx_cue": "ui_pop_crisp"
+    }
+  ]
+}

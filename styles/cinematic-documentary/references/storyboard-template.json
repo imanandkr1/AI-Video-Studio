@@ -1,0 +1,102 @@
+{
+  "project_id": "VID-YYYYMMDD-doc-slug",
+  "title": "Documentary Investigation Short Title",
+  "topic": "<Documentary Topic>",
+  "visual_style_preset": "cinematic_documentary",
+  "format": "short",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "target_duration_sec": 35,
+  "language": "Hinglish",
+  "hook": "<First 3-second mysterious investigative hook in natural Hinglish>",
+  "cta": "Aisi verified documentary stories ke liye video ko like aur our channel ko subscribe zaroor karein!",
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "section": "Cinematic Opening Hook",
+      "narration_text": "<Approved Roman Hinglish opening mystery hook>",
+      "voiceover_text": "<Devanagari speech-tuned line>",
+      "visual_prompt": "Two fast-cut atmospheric establishing shots with dramatic depth and chapter lower-third",
+      "visual_type": "b-roll",
+      "asset_path": "05-Visual-Assets/B-Roll/<project_id>/stock_01.webm",
+      "sub_shots": [
+        {
+          "asset_path": "05-Visual-Assets/B-Roll/<project_id>/stock_01.webm",
+          "shot_mode": "broll_motion",
+          "fraction": 0.5
+        },
+        {
+          "asset_path": "05-Visual-Assets/B-Roll/<project_id>/stock_02.webm",
+          "shot_mode": "broll_motion",
+          "fraction": 0.5
+        }
+      ],
+      "presenter_mode": "none",
+      "camera_motion": "dolly_in",
+      "transition_in": "none",
+      "on_screen_text": "UNTOLD ARCHIVE",
+      "hybrid_overlay": {
+        "type": "title_banner",
+        "title": "CHAPTER ONE",
+        "subtitle": "Investigating The Verified History"
+      },
+      "duration_hint_sec": 7.5,
+      "sfx_cue": "doc_sub_boom"
+    },
+    {
+      "scene_id": "scene_02",
+      "section": "Context & Evidence",
+      "narration_text": "<Historical or factual evidence in natural Hinglish>",
+      "voiceover_text": "<Speech-tuned factual line>",
+      "visual_prompt": "Moving heritage footage paired with clean comparison lower-third card",
+      "visual_type": "b-roll",
+      "asset_path": "05-Visual-Assets/B-Roll/<project_id>/stock_03.webm",
+      "sub_shots": [
+        {
+          "asset_path": "05-Visual-Assets/B-Roll/<project_id>/stock_03.webm",
+          "shot_mode": "broll_motion",
+          "fraction": 0.5
+        },
+        {
+          "asset_path": "05-Visual-Assets/B-Roll/<project_id>/stock_04.webm",
+          "shot_mode": "broll_motion",
+          "fraction": 0.5
+        }
+      ],
+      "presenter_mode": "none",
+      "camera_motion": "dolly_out",
+      "transition_in": "optical_light_leak",
+      "on_screen_text": "ARCHIVAL PROOF",
+      "hybrid_overlay": {
+        "type": "comparison_split",
+        "title": "HISTORICAL EVIDENCE",
+        "items": [
+          { "label": "Popular Myth", "detail": "Oral folklore summary" },
+          { "label": "Documented Fact", "detail": "Verified archive source" }
+        ]
+      },
+      "duration_hint_sec": 7.5,
+      "sfx_cue": "cinematic_whoosh"
+    },
+    {
+      "scene_id": "scene_03",
+      "section": "Takeaway & CTA",
+      "narration_text": "Aisi verified documentary stories ke liye video ko like aur our channel ko subscribe zaroor karein!",
+      "voiceover_text": "ऐसी verified documentary stories के लिए वीडियो को like और our channel को subscribe ज़रूर करें!",
+      "visual_prompt": "Slow atmospheric pull-back footage with clean closing CTA badge",
+      "visual_type": "b-roll",
+      "asset_path": "05-Visual-Assets/B-Roll/<project_id>/stock_01.webm",
+      "presenter_mode": "none",
+      "camera_motion": "dolly_out",
+      "transition_in": "optical_light_leak",
+      "on_screen_text": "YOUR CHANNEL NAME",
+      "hybrid_overlay": {
+        "type": "cta_outro",
+        "title": "YOUR CHANNEL NAME",
+        "subtitle": "LIKE & SUBSCRIBE"
+      },
+      "duration_hint_sec": 5.5,
+      "sfx_cue": "warm_chime_cta"
+    }
+  ]
+}

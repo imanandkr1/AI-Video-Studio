@@ -1,0 +1,91 @@
+{
+  "id": "animated_storytelling",
+  "style_number": 3,
+  "skill_name": "animated-storytelling",
+  "name": "Animated Storytelling",
+  "short_label": "2D Illustrated Character & Rhubarb Lip Sync",
+  "description": "Friendly illustrated 2D talking narrator driven by Rhubarb Lip Sync (9 visemes), eye blinking, brow expressions, breathing sway, animated clouds/particles environment, center-to-PiP transitions, and interactive visual story cards.",
+  "categories": [
+    "education",
+    "storytelling",
+    "history",
+    "culture",
+    "tutorial",
+    "beginners"
+  ],
+  "character_engine": "2d_rhubarb_avatar",
+  "broll_priority": "medium_backdrop",
+  "cut_interval_sec": [
+    4.0,
+    8.0
+  ],
+  "camera_rig": {
+    "dolly_push_pct": 0.06,
+    "handheld_amp_px": 2.0,
+    "parallax_fg_mult": 1.5,
+    "dof_blur_radius": 1.2
+  },
+  "color_grade": {
+    "name": "storybook_warm",
+    "brightness": -0.02,
+    "contrast": 1.07,
+    "saturation": 1.06,
+    "shadow_tint_rgb": [
+      16,
+      22,
+      42
+    ],
+    "highlight_tint_rgb": [
+      255,
+      226,
+      168
+    ],
+    "vignette_strength": 0.52,
+    "grain_sigma": 0.0
+  },
+  "atmosphere_fx": {
+    "light_rays": true,
+    "floating_dust": true,
+    "embers": false,
+    "firelight_flicker": false,
+    "drifting_clouds": true,
+    "hud_grid": false
+  },
+  "transition": {
+    "type": "smooth_slide_blend",
+    "duration_sec": 0.4
+  },
+  "overlay_style": {
+    "mode": "story_diagram",
+    "accent_rgb": [
+      245,
+      191,
+      66
+    ],
+    "card_bg_rgb": [
+      18,
+      24,
+      42
+    ],
+    "font_primary": "segoeuib.ttf",
+    "font_secondary": "segoeui.ttf"
+  },
+  "subtitle_style": {
+    "font_name": "Segoe UI",
+    "font_size": 62,
+    "primary_colour": "&H00FFFFFF",
+    "outline_colour": "&H0012182A",
+    "back_colour": "&H8512182A",
+    "border_style": 1,
+    "outline": 4,
+    "shadow": 2,
+    "margin_v": 275
+  },
+  "sfx_profile": {
+    "opening": "ui_pop_crisp",
+    "transition": "cinematic_whoosh",
+    "accent": "quill_write_soft",
+    "outro": "warm_chime_cta",
+    "music_gain": 0.14
+  }
+}

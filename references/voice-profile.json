@@ -1,0 +1,33 @@
+{
+  "channel": "<Your Channel Name>",
+  "engine": "edge-tts",
+  "env_python": "",
+  "mithi_env_python": "",
+  "piper_models_dir": "",
+  "kokoro_models_dir": "",
+  "mithi_models_dir": "",
+  "default_voice": "",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "approved_by_user": false,
+  "approved_voice_license": "",
+  "approved_voice_commercial_status": "pending_user_approval",
+  "allow_silent_sapi_fallback": false,
+  "recommended_voices": {
+    "custom": "PASS — Human microphone / creator-owned WAV recordings (--mode custom). Zero external service or model restrictions.",
+    "mithi:siddhant": "CONDITIONAL (Optional Offline Hindi) — Oomni/mithi-v2-flash weights are Apache 2.0; separate user install pulls GPL-3.0+ phonemizer-fork / espeakng-loader & LGPL num2words.",
+    "mithi:nakul": "CONDITIONAL (Optional Offline Hindi) — Oomni/mithi-v2-flash weights are Apache 2.0 (see runtime stack notices in VOICE-MODEL-LICENSES.md).",
+    "mithi:anirban": "CONDITIONAL (Optional Offline Hindi) — Oomni/mithi-v2-flash weights are Apache 2.0 (see runtime stack notices in VOICE-MODEL-LICENSES.md).",
+    "mithi:vasant": "CONDITIONAL (Optional Offline Hindi) — Oomni/mithi-v2-flash weights are Apache 2.0 (see runtime stack notices in VOICE-MODEL-LICENSES.md).",
+    "mithi:satvik": "CONDITIONAL (Optional Offline Hindi) — Oomni/mithi-v2-flash weights are Apache 2.0 (see runtime stack notices in VOICE-MODEL-LICENSES.md).",
+    "edge-tts:hi-IN-MadhurNeural": "CONDITIONAL (External Online Service) — rany2/edge-tts library is LGPL-3.0-only; Microsoft Edge Read Aloud endpoint terms require user review and grant NO commercial API license.",
+    "edge-tts:hi-IN-SwaraNeural": "CONDITIONAL (External Online Service) — rany2/edge-tts library is LGPL-3.0-only; Microsoft Edge Read Aloud endpoint terms require user review and grant NO commercial API license."
+  },
+  "excluded_from_commercial_recommendations": [
+    "piper:hi_IN-pratham-medium (CC-BY-NC-SA 4.0 AI4Bharat corpus — Non-Commercial only)",
+    "piper:hi_IN-priyamvada-medium (CC-BY-NC-SA 4.0 AI4Bharat corpus — Non-Commercial only)",
+    "piper:hi_IN-rohan-medium (IndicTTS institutional terms — requires direct legal review)",
+    "kokoro:* (Hindi unverified locally; upstream VOICES.md Grade C limited coverage; depends on GPL-3.0 espeak-ng)"
+  ],
+  "note": "Run voice audition via generate_voiceover.py --audition first. Inspect VOICE-MODEL-LICENSES.md and set default_voice, engine, and approved_by_user=true ONLY after explicit user approval."
+}

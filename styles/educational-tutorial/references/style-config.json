@@ -1,0 +1,93 @@
+{
+  "id": "educational_tutorial",
+  "style_number": 4,
+  "skill_name": "educational-tutorial",
+  "name": "Educational Tutorial",
+  "short_label": "Faceless Step-by-Step Software & Code Walkthrough",
+  "description": "Crystal-clear faceless step-by-step tutorial presentation featuring sharp screenshot/screen-clip focus, progressive UI highlight rings with cursor-click animation, dark IDE terminal/code cards, zero grain or camera shake, and low-volume non-distracting voice-first mix.",
+  "categories": [
+    "tutorial",
+    "howto",
+    "coding",
+    "python",
+    "software",
+    "guide",
+    "education",
+    "workflow"
+  ],
+  "character_engine": "none",
+  "broll_priority": "screenshots_and_screen_clips",
+  "cut_interval_sec": [
+    3.0,
+    6.0
+  ],
+  "camera_rig": {
+    "dolly_push_pct": 0.09,
+    "handheld_amp_px": 0.0,
+    "parallax_fg_mult": 1.2,
+    "dof_blur_radius": 0.0
+  },
+  "color_grade": {
+    "name": "slate_tutorial_crisp",
+    "brightness": 0.0,
+    "contrast": 1.08,
+    "saturation": 1.04,
+    "shadow_tint_rgb": [
+      12,
+      18,
+      28
+    ],
+    "highlight_tint_rgb": [
+      230,
+      244,
+      255
+    ],
+    "vignette_strength": 0.3,
+    "grain_sigma": 0.0
+  },
+  "atmosphere_fx": {
+    "light_rays": false,
+    "floating_dust": false,
+    "embers": false,
+    "firelight_flicker": false,
+    "drifting_clouds": false,
+    "hud_grid": true
+  },
+  "transition": {
+    "type": "smooth_slide_blend",
+    "duration_sec": 0.32
+  },
+  "overlay_style": {
+    "mode": "tutorial_focus_card",
+    "accent_rgb": [
+      52,
+      211,
+      153
+    ],
+    "card_bg_rgb": [
+      13,
+      17,
+      26
+    ],
+    "font_primary": "segoeuib.ttf",
+    "font_secondary": "consolab.ttf"
+  },
+  "subtitle_style": {
+    "font_name": "Segoe UI",
+    "font_size": 56,
+    "primary_colour": "&H00F8FAFC",
+    "outline_colour": "&H000D111A",
+    "back_colour": "&H900D111A",
+    "border_style": 1,
+    "outline": 3,
+    "shadow": 2,
+    "margin_v": 235
+  },
+  "sfx_profile": {
+    "opening": "ui_pop_crisp",
+    "transition": "cinematic_whoosh",
+    "accent": "ui_pop_crisp",
+    "outro": "warm_chime_cta",
+    "music_gain": 0.1
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Multi-Style Cinematic YouTube Shorts Storyboard Schema",
+  "type": "object",
+  "required": [
+    "project_id",
+    "title",
+    "topic",
+    "format",
+    "language",
+    "scenes"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Unique slug like VID-20261204-topic-slug"
+    },
+    "title": {
+      "type": "string"
+    },
+    "topic": {
+      "type": "string"
+    },
+    "visual_style_preset": {
+      "type": "string",
+      "enum": [
+        "cinematic_documentary",
+        "historical_epic",
+        "animated_storytelling",
+        "educational_tutorial"
+      ],
+      "default": "cinematic_documentary",
+      "description": "One of the 4 supported styles: cinematic_documentary, historical_epic, animated_storytelling, educational_tutorial"
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "short",
+        "long"
+      ],
+      "default": "short"
+    },
+    "resolution": {
+      "type": "string",
+      "enum": [
+        "1080x1920",
+        "1920x1080"
+      ],
+      "default": "1080x1920"
+    },
+    "fps": {
+      "type": "integer",
+      "default": 30
+    },
+    "target_duration_sec": {
+      "type": "number",
+      "minimum": 10,
+      "maximum": 60,
+      "default": 45
+    },
+    "language": {
+      "type": "string",
+      "default": "Hinglish"
+    },
+    "hook": {
+      "type": "string"
+    },
+    "cta": {
+      "type": "string"
+    },
+    "characters": {
+      "type": "object",
+      "description": "Optional multi-character sprite and rig registry keyed by speaker_id",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "sprite_path": {
+            "type": "string"
+          },
+          "rig_path": {
+            "type": "string"
+          },
+          "rig": {
+            "type": "object"
+          },
+          "voice": {
+            "type": "string"
+          },
+          "off_screen": {
+            "type": "boolean",
+            "default": false
+          },
+          "base_scale": {
+            "type": "number",
+            "default": 0.42
+          },
+          "role_style": {
+            "type": "string",
+            "default": "gentle_breathe"
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "section",
+          "narration_text",
+          "visual_prompt",
+          "on_screen_text"
+        ],
+        "properties": {
+          "scene_id": {
+            "type": "string",
+            "description": "e.g. scene_01"
+          },
+          "section": {
+            "type": "string",
+            "description": "Hook | Context | Escalation | Proof | CTA"
+          },
+          "narration_text": {
+            "type": "string",
+            "description": "Approved Roman Hinglish line for subtitles"
+          },
+          "voiceover_text": {
+            "type": "string",
+            "description": "Devanagari/pronunciation-tuned text for neural TTS"
+          },
+          "visual_prompt": {
+            "type": "string",
+            "description": "Background or multi-layer scene prompt"
+          },
+          "visual_type": {
+            "type": "string",
+            "enum": [
+              "b-roll",
+              "ai-image",
+              "graphic-card",
+              "video-clip",
+              "layered-25d",
+              "screen-capture",
+              "ui-mockup"
+            ],
+            "default": "b-roll"
+          },
+          "asset_path": {
+            "type": "string",
+            "description": "Primary scene video/image path"
+          },
+          "sub_shots": {
+            "type": "array",
+            "description": "Optional fast-cut sequence of shots inside one scene (prevents static pacing)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "asset_path": {
+                  "type": "string"
+                },
+                "fg_character": {
+                  "type": "string"
+                },
+                "shot_mode": {
+                  "type": "string",
+                  "enum": [
+                    "broll_motion",
+                    "parallax_25d",
+                    "character_fg",
+                    "dataviz_focus"
+                  ]
+                },
+                "fraction": {
+                  "type": "number",
+                  "description": "Share of scene duration (0..1)"
+                }
+              }
+            }
+          },
+          "presenter_mode": {
+            "type": "string",
+            "enum": [
+              "none",
+              "center",
+              "pip",
+              "fg_cutout"
+            ],
+            "default": "none"
+          },
+          "fg_character": {
+            "type": "string",
+            "description": "Optional chroma-green foreground character sprite path"
+          },
+          "camera_motion": {
+            "type": "string",
+            "enum": [
+              "dolly_in",
+              "dolly_out",
+              "pan_drift",
+              "handheld",
+              "punch_zoom",
+              "static"
+            ],
+            "default": "dolly_in"
+          },
+          "transition_in": {
+            "type": "string",
+            "enum": [
+              "none",
+              "optical_light_leak",
+              "ember_flare_wipe",
+              "smooth_slide_blend",
+              "whip_pan_slide",
+              "cyber_glitch_cut"
+            ],
+            "default": "optical_light_leak"
+          },
+          "on_screen_text": {
+            "type": "string",
+            "description": "Short 2-6 word headline or lower-third stamp"
+          },
+          "hybrid_overlay": {
+            "type": "object",
+            "description": "Optional structured overlay data for infographic/crest/chapter cards"
+          },
+          "stage_cast": {
+            "type": "array",
+            "description": "Optional multi-character placements and motion choreographies on stage",
+            "items": {
+              "type": "object",
+              "required": [
+                "speaker_id"
+              ],
+              "properties": {
+                "speaker_id": {
+                  "type": "string"
+                },
+                "x_frac": {
+                  "type": "number"
+                },
+                "y_frac": {
+                  "type": "number"
+                },
+                "scale": {
+                  "type": "number"
+                },
+                "z_order": {
+                  "type": "integer",
+                  "default": 1
+                },
+                "entrance": {
+                  "type": "string",
+                  "default": "none"
+                },
+                "entrance_dur": {
+                  "type": "number",
+                  "default": 0.55
+                },
+                "exit": {
+                  "type": "string",
+                  "default": "none"
+                },
+                "exit_dur": {
+                  "type": "number",
+                  "default": 0.4
+                },
+                "idle_motion": {
+                  "type": "string",
+                  "default": "gentle_breathe"
+                },
+                "end_x_frac": {
+                  "type": "number"
+                },
+                "end_y_frac": {
+                  "type": "number"
+                },
+                "default_expression": {
+                  "type": "string",
+                  "default": "neutral"
+                }
+              }
+            }
+          },
+          "dialogue": {
+            "type": "array",
+            "description": "Optional structured per-character dialogue entries with isolated audio & Rhubarb viseme paths",
+            "items": {
+              "type": "object",
+              "required": [
+                "speaker_id",
+                "dialogue_text"
+              ],
+              "properties": {
+                "speaker_id": {
+                  "type": "string"
+                },
+                "dialogue_text": {
+                  "type": "string"
+                },
+                "voiceover_text": {
+                  "type": "string"
+                },
+                "start_time": {
+                  "type": "number"
+                },
+                "duration": {
+                  "type": "number"
+                },
+                "audio_file": {
+                  "type": "string"
+                },
+                "viseme_file": {
+                  "type": "string"
+                },
+                "expression": {
+                  "type": "string",
+                  "default": "neutral"
+                },
+                "animation_state": {
+                  "type": "string",
+                  "default": "speaking"
+                }
+              }
+            }
+          },
+          "animated_props": {
+            "type": "array",
+            "description": "Optional moving scene props such as data packets, holo windows, circuit pulses",
+            "items": {
+              "type": "object"
+            }
+          },
+          "duration_hint_sec": {
+            "type": "number",
+            "minimum": 1.5,
+            "default": 5.0
+          },
+          "sfx_cue": {
+            "type": "string",
+            "default": "none"
+          }
+        }
+      }
+    }
+  }
+}

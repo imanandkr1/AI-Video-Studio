@@ -1,0 +1,88 @@
+{
+  "project_id": "EX-DOC-MAHABHARAT",
+  "title": "Mahabharat — Archival & Temple Chronicle",
+  "topic": "Origins of the Mahabharat Epic",
+  "visual_style_preset": "cinematic_documentary",
+  "format": "short",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "target_duration_sec": 15,
+  "language": "Hinglish",
+  "hook": "Kya aap jaante hain, Mahabharat likhne ke liye Bhagwan Ganesha ne ek aisi shart rakhi thi, jiska tod khud Maharishi Veda Vyasa ne nikala?",
+  "cta": "Aisi saral jaankari ke liye video ko like aur our channel ko subscribe zaroor karein!",
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "section": "Opening Documentary Hook",
+      "narration_text": "Kya aap jaante hain, Mahabharat likhne ke liye Bhagwan Ganesha ne ek aisi shart rakhi thi, jiska tod khud Maharishi Veda Vyasa ne nikala?",
+      "voiceover_text": "क्या आप जानते हैं, महाभारत लिखने के लिए भगवान गणेश ने एक ऐसी शर्त रखी थी, जिसका तोड़ खुद महर्षि वेद व्यास ने निकाला?",
+      "visual_prompt": "Aerial mountain peaks cutting smoothly into sacred diya flame light with documentary lower-third",
+      "visual_type": "b-roll",
+      "asset_path": "05-Visual-Assets/Images/sample/scene_01.png",
+      "sub_shots": [
+        {
+          "asset_path": "05-Visual-Assets/B-Roll/sample/scene_01.webm",
+          "shot_mode": "broll_motion",
+          "fraction": 0.5
+        },
+        {
+          "asset_path": "05-Visual-Assets/B-Roll/sample/scene_01.webm",
+          "shot_mode": "broll_motion",
+          "fraction": 0.5
+        }
+      ],
+      "presenter_mode": "none",
+      "camera_motion": "dolly_in",
+      "transition_in": "none",
+      "on_screen_text": "SACRED CHRONICLE",
+      "hybrid_overlay": {
+        "type": "title_banner",
+        "title": "THE ANCIENT PACT",
+        "subtitle": "Multi-Cut CC0 Heritage Archive"
+      },
+      "duration_hint_sec": 8.0,
+      "sfx_cue": "doc_sub_boom"
+    },
+    {
+      "scene_id": "scene_02",
+      "section": "Vyasa & Ganesha Condition",
+      "narration_text": "Parampara ke anusar, Ganesha ji bina ruke likhna chahte the. Jawaab me Vyasa ji ne kaha, aap har shlok samajhkar hi likhenge!",
+      "voiceover_text": "परंपरा के अनुसार, गणेश जी बिना रुके लिखना चाहते थे। जवाब में व्यास जी ने कहा, आप हर श्लोक समझकर ही लिखेंगे!",
+      "visual_prompt": "Temple ceremony heritage B-roll cutting to twilight clouds with archival breakdown card",
+      "visual_type": "b-roll",
+      "asset_path": "05-Visual-Assets/Images/sample/scene_02.png",
+      "sub_shots": [
+        {
+          "asset_path": "05-Visual-Assets/B-Roll/sample/scene_02.webm",
+          "shot_mode": "broll_motion",
+          "fraction": 0.5
+        },
+        {
+          "asset_path": "05-Visual-Assets/B-Roll/sample/scene_02.webm",
+          "shot_mode": "broll_motion",
+          "fraction": 0.5
+        }
+      ],
+      "presenter_mode": "none",
+      "camera_motion": "dolly_out",
+      "transition_in": "optical_light_leak",
+      "on_screen_text": "VYASA & GANESHA",
+      "hybrid_overlay": {
+        "type": "comparison_split",
+        "title": "DOCUMENTARY EVIDENCE",
+        "items": [
+          {
+            "label": "Ganesha Condition",
+            "detail": "Vyasa narrates without pausing"
+          },
+          {
+            "label": "Vyasa Counter",
+            "detail": "Understand every verse first"
+          }
+        ]
+      },
+      "duration_hint_sec": 7.5,
+      "sfx_cue": "cinematic_whoosh"
+    }
+  ]
+}

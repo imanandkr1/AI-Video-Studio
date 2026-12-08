@@ -1,0 +1,78 @@
+{
+  "project_id": "VID-YYYYMMDD-story-slug",
+  "title": "Animated Character Storytelling Short",
+  "topic": "<Story Topic>",
+  "visual_style_preset": "animated_storytelling",
+  "format": "short",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "target_duration_sec": 45,
+  "language": "Hinglish",
+  "hook": "<Warm engaging Hinglish story hook>",
+  "cta": "Aisi saral jaankari ke liye video ko like aur our channel ko subscribe zaroor karein!",
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "section": "Center Narrator Hook",
+      "narration_text": "<Conversational opening question in Hinglish>",
+      "voiceover_text": "<Devanagari speech-friendly opening>",
+      "visual_prompt": "Moving atmospheric backdrop behind center 2D talking narrator and rounded title card",
+      "visual_type": "b-roll",
+      "asset_path": "05-Visual-Assets/B-Roll/<project_id>/stock_01.webm",
+      "presenter_mode": "center",
+      "camera_motion": "dolly_in",
+      "transition_in": "none",
+      "on_screen_text": "STORY HOOK",
+      "hybrid_overlay": {
+        "type": "title_banner",
+        "title": "MAIN STORY TOPIC",
+        "subtitle": "Illustrated 2D Narrator Edition"
+      },
+      "duration_hint_sec": 8.0,
+      "sfx_cue": "ui_pop_crisp"
+    },
+    {
+      "scene_id": "scene_02",
+      "section": "PiP Story Diagram",
+      "narration_text": "<Explanation point matching animated diagram card>",
+      "voiceover_text": "<Devanagari explanation point>",
+      "visual_prompt": "Illustrated story environment with two-card comparison split and corner PiP presenter",
+      "visual_type": "ai-image",
+      "asset_path": "05-Visual-Assets/Images/<project_id>/scene_02.png",
+      "presenter_mode": "pip",
+      "camera_motion": "dolly_in",
+      "transition_in": "smooth_slide_blend",
+      "on_screen_text": "KEY CONCEPT",
+      "hybrid_overlay": {
+        "type": "comparison_split",
+        "title": "HOW IT WORKED",
+        "items": [
+          { "label": "Part 1", "detail": "Initial Condition" },
+          { "label": "Part 2", "detail": "Smart Turning Point" }
+        ]
+      },
+      "duration_hint_sec": 8.0,
+      "sfx_cue": "quill_write_soft"
+    },
+    {
+      "scene_id": "scene_03",
+      "section": "Center Narrator CTA",
+      "narration_text": "Aisi saral jaankari ke liye video ko like aur our channel ko subscribe zaroor karein!",
+      "voiceover_text": "ऐसी सरल जानकारी के लिए वीडियो को like और our channel को subscribe ज़रूर करें!",
+      "visual_prompt": "Return presenter smoothly from PiP to center beneath Subscribe CTA card",
+      "visual_type": "b-roll",
+      "asset_path": "05-Visual-Assets/B-Roll/<project_id>/stock_01.webm",
+      "presenter_mode": "center",
+      "camera_motion": "dolly_out",
+      "transition_in": "smooth_slide_blend",
+      "on_screen_text": "YOUR CHANNEL NAME",
+      "hybrid_overlay": {
+        "type": "cta_outro",
+        "title": "YOUR CHANNEL NAME",
+        "subtitle": "LIKE & SUBSCRIBE"
+      },
+      "duration_hint_sec": 6.0,
+      "sfx_cue": "warm_chime_cta"
+    }
+  ]
+}

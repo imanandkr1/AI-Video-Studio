@@ -1,0 +1,50 @@
+MIT License (Scoped strictly to Original Package Files)
+
+Copyright (c) 2026 AI Video Studio Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ASSUME OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+SCOPE CLARIFICATION & SEPARATION OF THIRD-PARTY COMPONENTS
+================================================================================
+
+This MIT License applies ONLY to original copyrightable files authored for
+AI Video Studio included in this distribution:
+- Python scripts and engine modules under `scripts/`
+- Documentation, skill prompts, schemas, templates, and JSON presets
+- Mathematical WAV sound-effect generators in `scripts/sfx_synthesizer.py`
+- Original procedural graphics authored via Python Pillow inside this repo:
+  - `styles/animated-storytelling/assets/default_narrator_2d.png`
+  - `styles/educational-tutorial/assets/tutorial_ui_screen.png`
+  - `styles/educational-tutorial/assets/tutorial_ide_backdrop.png`
+
+This MIT License does NOT grant rights over, and does NOT alter the license of,
+any separately installed third-party software, libraries, fonts, external
+services, or voice models:
+
+1. Required / optional Python packages (`Pillow`, `NumPy`, `edge-tts`, etc.)
+   are installed separately by the user under their respective licenses.
+2. External binaries (`FFmpeg`, `FFprobe`, `libx264`, `Rhubarb Lip Sync`,
+   `Shotcut`) are NOT bundled in this release and remain strictly governed by
+   their own upstream licenses (including GPL v2+/v3.0 where applicable).
+3. System and open-source font names referenced by styles are NOT bundled and
+   remain governed by Microsoft/Apple/upstream typography owners or SIL OFL.
+4. Text-to-Speech services and offline neural voice weights remain governed by
+   their upstream terms (see `VOICE-MODEL-LICENSES.md` and
+   `PUBLIC-RELEASE-CHECKLIST.md`).

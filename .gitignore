@@ -1,0 +1,94 @@
+# ==============================================================================
+# AI Video Studio — Public GitHub Repository .gitignore
+# Excludes temporary renders, caches, setup state, local models/tools,
+# credentials, secrets, and private workspace data.
+# ==============================================================================
+
+# --- First-Run Memory & Local Runtime State ---
+.ai-video-studio/
+setup-state.json
+pipeline_state.json
+
+# --- Generated Video Project & Temporary Render Workspaces ---
+01-Research/
+02-Copywriting/
+03-Scripts/
+04-Storyboards/
+05-Visual-Assets/
+06-Voiceover/
+07-Audio/
+08-Subtitles/
+09-Video-Projects/
+10-Thumbnails/
+11-Final-Exports/
+12-Templates/
+13-Documentation/
+14-Backups/
+auditions/
+review_frames/
+tmp/
+temp/
+.tmp_*/
+*.tmp
+cleanroom_*/
+
+# --- Temporary Media Renders & Export Artifacts (Never Ignore Tracked Starter Assets) ---
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.aac
+*.m4a
+*.ogg
+*.flac
+*.srt
+*.ass
+*.mlt
+*.zip
+
+# --- Downloaded Models & External Tool Binaries ---
+bin/
+tools/
+references/models/
+*.onnx
+*.safetensors
+voices-v*.bin
+
+# --- Python Bytecode, Virtual Environments & Test Artifacts ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# --- Secrets, Credentials, Tokens & Private Environment Config ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*
+*token*
+auth*.json
+
+# --- OS, Editor & Logs ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+*.bak

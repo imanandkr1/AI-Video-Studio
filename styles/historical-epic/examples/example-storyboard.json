@@ -1,0 +1,69 @@
+{
+  "project_id": "EX-EPIC-VYASA",
+  "title": "Maharishi Vyasa & Kurukshetra — 2.5D Historical Epic",
+  "topic": "Mahabharat in Historical Epic Style",
+  "visual_style_preset": "historical_epic",
+  "format": "short",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "target_duration_sec": 12,
+  "language": "Hinglish",
+  "hook": "Kya aap jaante hain, Mahabharat likhne ke liye Bhagwan Ganesha ne ek aisi shart rakhi thi, jiska tod khud Maharishi Veda Vyasa ne nikala?",
+  "cta": "Aisi saral jaankari ke liye video ko like aur our channel ko subscribe zaroor karein!",
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "section": "2.5D Veda Vyasa Foreground",
+      "narration_text": "Kya aap jaante hain, Mahabharat likhne ke liye Bhagwan Ganesha ne ek aisi shart rakhi thi, jiska tod khud Maharishi Veda Vyasa ne nikala?",
+      "voiceover_text": "क्या आप जानते हैं, महाभारत लिखने के लिए भगवान गणेश ने एक ऐसी शर्त रखी थी, जिसका तोड़ खुद महर्षि वेद व्यास ने निकाला?",
+      "visual_prompt": "2.5D Maharishi Veda Vyasa foreground cutout over DoF blurred sacred candle flame B-roll with embers and firelight flicker",
+      "visual_type": "layered-25d",
+      "asset_path": "05-Visual-Assets/Images/sample/scene_01.png",
+      "presenter_mode": "fg_cutout",
+      "fg_character": "05-Visual-Assets/Characters/sample/fg_character.png",
+      "camera_motion": "dolly_in",
+      "transition_in": "none",
+      "on_screen_text": "MAHARISHI VYASA",
+      "hybrid_overlay": {
+        "type": "title_banner",
+        "title": "MAHARISHI VYASA",
+        "subtitle": "2.5D Parallax + Sacred Flames"
+      },
+      "duration_hint_sec": 8.0,
+      "sfx_cue": "epic_war_drum"
+    },
+    {
+      "scene_id": "scene_02",
+      "section": "Kurukshetra & Legacy",
+      "narration_text": "Parampara ke anusar, Ganesha ji bina ruke likhna chahte the. Jawaab me Vyasa ji ne kaha, aap har shlok samajhkar hi likhenge!",
+      "voiceover_text": "परंपरा के अनुसार, गणेश जी बिना रुके लिखना चाहते थे। जवाब में व्यास जी ने कहा, आप हर श्लोक समझकर ही लिखेंगे!",
+      "visual_prompt": "Dramatic golden sunset battlefield visual with ember flare wipe and molten crest timeline card",
+      "visual_type": "ai-image",
+      "asset_path": "05-Visual-Assets/Images/sample/scene_02.png",
+      "presenter_mode": "none",
+      "camera_motion": "dolly_out",
+      "transition_in": "ember_flare_wipe",
+      "on_screen_text": "EPIC CHRONICLE",
+      "hybrid_overlay": {
+        "type": "timeline_steps",
+        "title": "MAHABHARAT EPIC",
+        "items": [
+          {
+            "label": "2.5D Depth",
+            "detail": "DoF Candle Flame + Parallax"
+          },
+          {
+            "label": "Ember Flare",
+            "detail": "Warm Crimson-Gold LUT"
+          },
+          {
+            "label": "Royal Crest",
+            "detail": "War-Drum & Shing SFX"
+          }
+        ]
+      },
+      "duration_hint_sec": 7.5,
+      "sfx_cue": "sword_metal_shing"
+    }
+  ]
+}

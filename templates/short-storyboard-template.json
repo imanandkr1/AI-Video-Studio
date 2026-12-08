@@ -1,0 +1,92 @@
+{
+  "project_id": "VID-YYYYMMDD-short-slug",
+  "title": "Sample Cinematic YouTube Short",
+  "topic": "<Topic Name>",
+  "visual_style_preset": "cinematic_documentary",
+  "format": "short",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "target_duration_sec": 45,
+  "language": "Hinglish",
+  "hook": "<First 3-second attention hook in Roman Hinglish>",
+  "cta": "Aisi saral jaankari ke liye video ko like aur our channel ko subscribe zaroor karein!",
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "section": "Hook (0-8s)",
+      "narration_text": "<Approved Roman Hinglish hook sentence>",
+      "voiceover_text": "<Devanagari + English proper nouns for neural TTS>",
+      "visual_prompt": "Two fast-cut moving B-roll shots or 2.5D layered opening scene with dramatic light shafts and hook title",
+      "visual_type": "b-roll",
+      "asset_path": "05-Visual-Assets/B-Roll/<project_id>/stock_01.webm",
+      "sub_shots": [
+        {
+          "asset_path": "05-Visual-Assets/B-Roll/<project_id>/stock_01.webm",
+          "shot_mode": "broll_motion",
+          "fraction": 0.48
+        },
+        {
+          "asset_path": "05-Visual-Assets/B-Roll/<project_id>/stock_02.webm",
+          "shot_mode": "broll_motion",
+          "fraction": 0.52
+        }
+      ],
+      "presenter_mode": "none",
+      "camera_motion": "dolly_in",
+      "transition_in": "none",
+      "on_screen_text": "HOOK HEADLINE",
+      "hybrid_overlay": {
+        "type": "doc_lower_third",
+        "tag": "CHAPTER 01",
+        "title": "<Short Impact Title>",
+        "subtitle": "<1-line context>"
+      },
+      "duration_hint_sec": 7.5,
+      "sfx_cue": "doc_sub_boom"
+    },
+    {
+      "scene_id": "scene_02",
+      "section": "Core Conflict / Context (8-16s)",
+      "narration_text": "<Core story or explanation in conversational Hinglish>",
+      "voiceover_text": "<Speech-optimized Hindi line>",
+      "visual_prompt": "Foreground depth layer or moving B-roll with animated diagram/comparison overlay",
+      "visual_type": "layered-25d",
+      "asset_path": "05-Visual-Assets/Images/<project_id>/scene_02.png",
+      "presenter_mode": "fg_cutout",
+      "fg_character": "05-Visual-Assets/Images/<project_id>/fg_character.jpg",
+      "camera_motion": "handheld",
+      "transition_in": "optical_light_leak",
+      "on_screen_text": "KEY COMPARISON",
+      "hybrid_overlay": {
+        "type": "comparison_split",
+        "title": "POINT A VS POINT B",
+        "items": [
+          { "label": "Claim / Setup", "detail": "Concise detail 1" },
+          { "label": "Twist / Solution", "detail": "Concise detail 2" }
+        ]
+      },
+      "duration_hint_sec": 8.0,
+      "sfx_cue": "cinematic_whoosh"
+    },
+    {
+      "scene_id": "scene_cta",
+      "section": "Ending & CTA (Last 5s)",
+      "narration_text": "Aisi saral jaankari ke liye video ko like aur our channel ko subscribe zaroor karein!",
+      "voiceover_text": "ऐसी सरल जानकारी के लिए वीडियो को like और our channel को subscribe ज़रूर करें!",
+      "visual_prompt": "Closing heritage or glowing dark backdrop with crisp our channel CTA card",
+      "visual_type": "b-roll",
+      "asset_path": "05-Visual-Assets/B-Roll/<project_id>/stock_01.webm",
+      "presenter_mode": "none",
+      "camera_motion": "dolly_out",
+      "transition_in": "optical_light_leak",
+      "on_screen_text": "YOUR CHANNEL NAME",
+      "hybrid_overlay": {
+        "type": "cta_outro",
+        "title": "YOUR CHANNEL NAME",
+        "subtitle": "LIKE & SUBSCRIBE"
+      },
+      "duration_hint_sec": 5.5,
+      "sfx_cue": "warm_chime_cta"
+    }
+  ]
+}

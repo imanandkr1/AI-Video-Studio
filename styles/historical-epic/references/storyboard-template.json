@@ -1,0 +1,80 @@
+{
+  "project_id": "VID-YYYYMMDD-epic-slug",
+  "title": "Historical Epic Short Title",
+  "topic": "<Historical or Epic Subject>",
+  "visual_style_preset": "historical_epic",
+  "format": "short",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "target_duration_sec": 45,
+  "language": "Hinglish",
+  "hook": "<Reverent dramatic opening hook in Hindi-dominant Hinglish>",
+  "cta": "Aisi itihasik aur sanskritik jaankari ke liye video ko like aur our channel ko subscribe zaroor karein!",
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "section": "2.5D Character Opening",
+      "narration_text": "<Dramatic epic hook introducing hero or sage>",
+      "voiceover_text": "<Devanagari speech-ready opening>",
+      "visual_prompt": "Painted historical portrait on #00FF00 background floating over softly blurred moving flame or temple backdrop",
+      "visual_type": "layered-25d",
+      "asset_path": "05-Visual-Assets/B-Roll/<project_id>/flame_bg.webm",
+      "presenter_mode": "fg_cutout",
+      "fg_character": "05-Visual-Assets/Images/<project_id>/fg_character.jpg",
+      "camera_motion": "dolly_in",
+      "transition_in": "none",
+      "on_screen_text": "ANCIENT EPIC",
+      "hybrid_overlay": {
+        "type": "title_banner",
+        "title": "THE EPIC CHRONICLE",
+        "subtitle": "2.5D Parallax + Sacred Flames"
+      },
+      "duration_hint_sec": 7.5,
+      "sfx_cue": "epic_war_drum"
+    },
+    {
+      "scene_id": "scene_02",
+      "section": "Dynasty / Turning Point",
+      "narration_text": "<Main historical turning point in dignified Hinglish>",
+      "voiceover_text": "<Devanagari turning point>",
+      "visual_prompt": "Wide ancient battlefield or royal sabha artwork with golden timeline crest card",
+      "visual_type": "ai-image",
+      "asset_path": "05-Visual-Assets/Images/<project_id>/scene_02.png",
+      "presenter_mode": "none",
+      "camera_motion": "dolly_out",
+      "transition_in": "ember_flare_wipe",
+      "on_screen_text": "CRITICAL TURNING POINT",
+      "hybrid_overlay": {
+        "type": "timeline_steps",
+        "title": "CHRONICLE MILESTONES",
+        "items": [
+          { "label": "Phase 1", "detail": "Origin and Context" },
+          { "label": "Phase 2", "detail": "Decisive Event" },
+          { "label": "Phase 3", "detail": "Lasting Legacy" }
+        ]
+      },
+      "duration_hint_sec": 8.0,
+      "sfx_cue": "sword_metal_shing"
+    },
+    {
+      "scene_id": "scene_03",
+      "section": "Heritage CTA",
+      "narration_text": "Aisi itihasik aur sanskritik jaankari ke liye video ko like aur our channel ko subscribe zaroor karein!",
+      "voiceover_text": "ऐसी ऐतिहासिक और सांस्कृतिक जानकारी के लिए वीडियो को like और our channel को subscribe ज़रूर करें!",
+      "visual_prompt": "Grand temple heritage shot bathed in warm embers with gold CTA crest",
+      "visual_type": "b-roll",
+      "asset_path": "05-Visual-Assets/B-Roll/<project_id>/temple_bg.webm",
+      "presenter_mode": "none",
+      "camera_motion": "dolly_out",
+      "transition_in": "ember_flare_wipe",
+      "on_screen_text": "YOUR CHANNEL NAME",
+      "hybrid_overlay": {
+        "type": "cta_outro",
+        "title": "YOUR CHANNEL NAME",
+        "subtitle": "LIKE & SUBSCRIBE"
+      },
+      "duration_hint_sec": 5.5,
+      "sfx_cue": "warm_chime_cta"
+    }
+  ]
+}

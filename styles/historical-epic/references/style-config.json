@@ -1,0 +1,91 @@
+{
+  "id": "historical_epic",
+  "style_number": 2,
+  "skill_name": "historical-epic",
+  "name": "Historical Epic",
+  "short_label": "Historical Epic Movie Style",
+  "description": "Grand theatrical Indian epic presentation with painted historical character foreground cutouts, 2.5D multi-plane parallax, flickering temple firelight, rising glowing embers, crimson-gold LUT grade, molten crest overlays, and epic war-drum sound design.",
+  "categories": [
+    "history",
+    "mythology",
+    "war",
+    "kingdom",
+    "ancient",
+    "heritage"
+  ],
+  "character_engine": "historical_25d_parallax",
+  "broll_priority": "medium_blended",
+  "cut_interval_sec": [
+    3.2,
+    4.8
+  ],
+  "camera_rig": {
+    "dolly_push_pct": 0.12,
+    "handheld_amp_px": 3.5,
+    "parallax_fg_mult": 2.35,
+    "dof_blur_radius": 2.8
+  },
+  "color_grade": {
+    "name": "epic_crimson_gold",
+    "brightness": -0.04,
+    "contrast": 1.18,
+    "saturation": 1.08,
+    "shadow_tint_rgb": [
+      26,
+      12,
+      16
+    ],
+    "highlight_tint_rgb": [
+      255,
+      194,
+      78
+    ],
+    "vignette_strength": 0.7,
+    "grain_sigma": 1.8
+  },
+  "atmosphere_fx": {
+    "light_rays": true,
+    "floating_dust": true,
+    "embers": true,
+    "firelight_flicker": true,
+    "drifting_clouds": true,
+    "hud_grid": false
+  },
+  "transition": {
+    "type": "ember_flare_wipe",
+    "duration_sec": 0.42
+  },
+  "overlay_style": {
+    "mode": "epic_crest_card",
+    "accent_rgb": [
+      245,
+      191,
+      66
+    ],
+    "card_bg_rgb": [
+      24,
+      14,
+      18
+    ],
+    "font_primary": "cambriab.ttf",
+    "font_secondary": "segoeuib.ttf"
+  },
+  "subtitle_style": {
+    "font_name": "Georgia",
+    "font_size": 62,
+    "primary_colour": "&H00B8E8FF",
+    "outline_colour": "&H00120A08",
+    "back_colour": "&H88120A08",
+    "border_style": 1,
+    "outline": 4,
+    "shadow": 3,
+    "margin_v": 260
+  },
+  "sfx_profile": {
+    "opening": "epic_war_drum",
+    "transition": "sword_metal_shing",
+    "accent": "quill_write_soft",
+    "outro": "warm_chime_cta",
+    "music_gain": 0.16
+  }
+}

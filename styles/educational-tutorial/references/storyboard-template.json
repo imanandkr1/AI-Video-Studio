@@ -1,0 +1,83 @@
+{
+  "project_id": "VID-YYYYMMDD-tutorial-slug",
+  "title": "Step-by-Step Software & Code Tutorial",
+  "topic": "<Tutorial Topic>",
+  "visual_style_preset": "educational_tutorial",
+  "format": "short",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "target_duration_sec": 45,
+  "language": "Hinglish",
+  "hook": "<Clear learning objective hook promising what viewer learns in under 45s>",
+  "cta": "Full source guides ke liye like aur our channel ko subscribe zaroor karein!",
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "section": "Objective & UI Action Step 1",
+      "narration_text": "<Clear Step 1 instruction pointing to highlighted UI control>",
+      "voiceover_text": "<Devanagari speech-friendly Step 1 instruction>",
+      "visual_prompt": "Supplied software UI screenshot with animated emerald focus box, sliding pointer arrow, and click ripple",
+      "visual_type": "screen-capture",
+      "asset_path": "05-Visual-Assets/Images/<project_id>/ui_step_01.png",
+      "presenter_mode": "none",
+      "camera_motion": "dolly_in",
+      "transition_in": "none",
+      "on_screen_text": "STEP 1: RUN PIPELINE",
+      "hybrid_overlay": {
+        "type": "ui_focus_highlight",
+        "step": "STEP 01",
+        "title": "OPEN WORKSPACE ACTION",
+        "subtitle": "Click Run & Validate Pipeline button",
+        "target_box": [240, 860, 600, 120]
+      },
+      "duration_hint_sec": 6.0,
+      "sfx_cue": "ui_pop_crisp"
+    },
+    {
+      "scene_id": "scene_02",
+      "section": "Code & Terminal Walkthrough",
+      "narration_text": "<Explaining exact terminal command or code snippet clearly>",
+      "voiceover_text": "<Devanagari command walkthrough>",
+      "visual_prompt": "Clean dark IDE backdrop with progressive line-by-line terminal command visualization",
+      "visual_type": "graphic-card",
+      "asset_path": "05-Visual-Assets/Graphics/<project_id>/ide_backdrop.png",
+      "presenter_mode": "none",
+      "camera_motion": "static",
+      "transition_in": "smooth_slide_blend",
+      "on_screen_text": "CLI TERMINAL",
+      "hybrid_overlay": {
+        "type": "code_terminal",
+        "title": "TERMINAL WORKFLOW",
+        "shell_label": "POWERSHELL",
+        "lines": [
+          "$ python validate_storyboard.py --storyboard sb.json",
+          "[OK] Storyboard valid: 4 scenes",
+          "$ python core_render.py --mode auto --out final.mp4",
+          "[PASS] Exported 1080x1920 @ 30fps (-13.5 LUFS)"
+        ]
+      },
+      "duration_hint_sec": 6.5,
+      "sfx_cue": "ui_pop_crisp"
+    },
+    {
+      "scene_id": "scene_03",
+      "section": "Recap & CTA",
+      "narration_text": "Full source guides ke liye like aur our channel ko subscribe zaroor karein!",
+      "voiceover_text": "Full source guides के लिए like और our channel को subscribe ज़रूर करें!",
+      "visual_prompt": "Recap checklist canvas with clear Tutorial CTA card",
+      "visual_type": "graphic-card",
+      "asset_path": "05-Visual-Assets/Graphics/<project_id>/ide_backdrop.png",
+      "presenter_mode": "none",
+      "camera_motion": "dolly_out",
+      "transition_in": "smooth_slide_blend",
+      "on_screen_text": "RECAP & SUBSCRIBE",
+      "hybrid_overlay": {
+        "type": "cta_outro",
+        "title": "YOUR CHANNEL NAME",
+        "subtitle": "PRACTICE & SUBSCRIBE"
+      },
+      "duration_hint_sec": 4.5,
+      "sfx_cue": "warm_chime_cta"
+    }
+  ]
+}

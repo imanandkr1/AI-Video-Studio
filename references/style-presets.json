@@ -1,0 +1,382 @@
+{
+  "version": "1.0.2",
+  "skill_name": "ai-video-studio",
+  "target_format": {
+    "name": "YouTube Shorts",
+    "resolution": "1080x1920",
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "duration_sec_range": [
+      30,
+      60
+    ]
+  },
+  "presets": {
+    "cinematic_documentary": {
+      "id": "cinematic_documentary",
+      "style_number": 1,
+      "name": "Cinematic Documentary",
+      "short_label": "Netflix-Inspired Documentary",
+      "description": "Premium Netflix-style docuseries look with multi-cut moving B-roll, teal-amber grading, 35mm grain, dynamic camera dolly, light-leak dissolves, minimalist lower-thirds, and sub-bass atmospheric sound design.",
+      "categories": [
+        "history",
+        "mystery",
+        "biography",
+        "science",
+        "documentary",
+        "culture"
+      ],
+      "character_engine": "none",
+      "broll_priority": "high_multi_cut",
+      "cut_interval_sec": [
+        2.5,
+        3.8
+      ],
+      "camera_rig": {
+        "dolly_push_pct": 0.08,
+        "handheld_amp_px": 5.5,
+        "parallax_fg_mult": 1.8,
+        "dof_blur_radius": 2.0
+      },
+      "color_grade": {
+        "name": "netflix_teal_amber",
+        "brightness": -0.06,
+        "contrast": 1.14,
+        "saturation": 0.9,
+        "shadow_tint_rgb": [
+          14,
+          34,
+          48
+        ],
+        "highlight_tint_rgb": [
+          255,
+          206,
+          148
+        ],
+        "vignette_strength": 0.62,
+        "grain_sigma": 2.4
+      },
+      "atmosphere_fx": {
+        "light_rays": true,
+        "floating_dust": true,
+        "embers": false,
+        "firelight_flicker": true,
+        "drifting_clouds": false,
+        "hud_grid": false
+      },
+      "transition": {
+        "type": "optical_light_leak",
+        "duration_sec": 0.45
+      },
+      "overlay_style": {
+        "mode": "doc_lower_third",
+        "accent_rgb": [
+          228,
+          178,
+          92
+        ],
+        "card_bg_rgb": [
+          10,
+          14,
+          22
+        ],
+        "font_primary": "georgiab.ttf",
+        "font_secondary": "segoeui.ttf"
+      },
+      "subtitle_style": {
+        "font_name": "Georgia",
+        "font_size": 58,
+        "primary_colour": "&H00F4EFE6",
+        "outline_colour": "&H00080B12",
+        "back_colour": "&H90080B12",
+        "border_style": 1,
+        "outline": 3,
+        "shadow": 2,
+        "margin_v": 250
+      },
+      "sfx_profile": {
+        "opening": "doc_sub_boom",
+        "transition": "cinematic_whoosh",
+        "outro": "warm_chime_cta",
+        "music_gain": 0.16
+      },
+      "style_dir": "styles/cinematic-documentary"
+    },
+    "historical_epic": {
+      "id": "historical_epic",
+      "style_number": 2,
+      "name": "Historical Epic",
+      "short_label": "Historical Epic Movie Style",
+      "description": "Grand theatrical Indian epic presentation with painted historical character foreground cutouts, 2.5D multi-plane parallax, flickering temple firelight, rising glowing embers, crimson-gold LUT grade, molten crest overlays, and epic war-drum sound design.",
+      "categories": [
+        "history",
+        "mythology",
+        "war",
+        "kingdom",
+        "ancient",
+        "heritage"
+      ],
+      "character_engine": "historical_25d_parallax",
+      "broll_priority": "medium_blended",
+      "cut_interval_sec": [
+        3.2,
+        4.8
+      ],
+      "camera_rig": {
+        "dolly_push_pct": 0.12,
+        "handheld_amp_px": 3.5,
+        "parallax_fg_mult": 2.35,
+        "dof_blur_radius": 2.8
+      },
+      "color_grade": {
+        "name": "epic_crimson_gold",
+        "brightness": -0.04,
+        "contrast": 1.18,
+        "saturation": 1.08,
+        "shadow_tint_rgb": [
+          26,
+          12,
+          16
+        ],
+        "highlight_tint_rgb": [
+          255,
+          194,
+          78
+        ],
+        "vignette_strength": 0.7,
+        "grain_sigma": 1.8
+      },
+      "atmosphere_fx": {
+        "light_rays": true,
+        "floating_dust": true,
+        "embers": true,
+        "firelight_flicker": true,
+        "drifting_clouds": true,
+        "hud_grid": false
+      },
+      "transition": {
+        "type": "ember_flare_wipe",
+        "duration_sec": 0.42
+      },
+      "overlay_style": {
+        "mode": "epic_crest_card",
+        "accent_rgb": [
+          245,
+          191,
+          66
+        ],
+        "card_bg_rgb": [
+          24,
+          14,
+          18
+        ],
+        "font_primary": "cambriab.ttf",
+        "font_secondary": "segoeuib.ttf"
+      },
+      "subtitle_style": {
+        "font_name": "Georgia",
+        "font_size": 62,
+        "primary_colour": "&H00B8E8FF",
+        "outline_colour": "&H00120A08",
+        "back_colour": "&H88120A08",
+        "border_style": 1,
+        "outline": 4,
+        "shadow": 3,
+        "margin_v": 260
+      },
+      "sfx_profile": {
+        "opening": "epic_war_drum",
+        "transition": "sword_metal_shing",
+        "accent": "quill_write_soft",
+        "outro": "warm_chime_cta",
+        "music_gain": 0.16
+      },
+      "style_dir": "styles/historical-epic"
+    },
+    "animated_storytelling": {
+      "id": "animated_storytelling",
+      "style_number": 3,
+      "name": "Animated Storytelling",
+      "short_label": "2D Illustrated Character & Rhubarb Lip Sync",
+      "description": "Friendly illustrated 2D talking narrator driven by Rhubarb Lip Sync (9 visemes), eye blinking, brow expressions, breathing sway, animated clouds/particles environment, center-to-PiP transitions, and interactive visual story cards.",
+      "categories": [
+        "education",
+        "storytelling",
+        "history",
+        "culture",
+        "tutorial",
+        "beginners"
+      ],
+      "character_engine": "2d_rhubarb_avatar",
+      "broll_priority": "medium_backdrop",
+      "cut_interval_sec": [
+        4.0,
+        8.0
+      ],
+      "camera_rig": {
+        "dolly_push_pct": 0.06,
+        "handheld_amp_px": 2.0,
+        "parallax_fg_mult": 1.5,
+        "dof_blur_radius": 1.2
+      },
+      "color_grade": {
+        "name": "storybook_warm",
+        "brightness": -0.02,
+        "contrast": 1.07,
+        "saturation": 1.06,
+        "shadow_tint_rgb": [
+          16,
+          22,
+          42
+        ],
+        "highlight_tint_rgb": [
+          255,
+          226,
+          168
+        ],
+        "vignette_strength": 0.52,
+        "grain_sigma": 0.0
+      },
+      "atmosphere_fx": {
+        "light_rays": true,
+        "floating_dust": true,
+        "embers": false,
+        "firelight_flicker": false,
+        "drifting_clouds": true,
+        "hud_grid": false
+      },
+      "transition": {
+        "type": "smooth_slide_blend",
+        "duration_sec": 0.4
+      },
+      "overlay_style": {
+        "mode": "story_diagram",
+        "accent_rgb": [
+          245,
+          191,
+          66
+        ],
+        "card_bg_rgb": [
+          18,
+          24,
+          42
+        ],
+        "font_primary": "segoeuib.ttf",
+        "font_secondary": "segoeui.ttf"
+      },
+      "subtitle_style": {
+        "font_name": "Segoe UI",
+        "font_size": 62,
+        "primary_colour": "&H00FFFFFF",
+        "outline_colour": "&H0012182A",
+        "back_colour": "&H8512182A",
+        "border_style": 1,
+        "outline": 4,
+        "shadow": 2,
+        "margin_v": 275
+      },
+      "sfx_profile": {
+        "opening": "ui_pop_crisp",
+        "transition": "cinematic_whoosh",
+        "accent": "quill_write_soft",
+        "outro": "warm_chime_cta",
+        "music_gain": 0.14
+      },
+      "style_dir": "styles/animated-storytelling"
+    },
+    "educational_tutorial": {
+      "id": "educational_tutorial",
+      "style_number": 4,
+      "skill_name": "style-educational-tutorial",
+      "name": "Educational Tutorial",
+      "short_label": "Faceless Step-by-Step Software & Code Walkthrough",
+      "description": "Crystal-clear faceless step-by-step tutorial presentation featuring sharp screenshot/screen-clip focus, progressive UI highlight rings with cursor-click animation, dark IDE terminal/code cards, zero grain or camera shake, and low-volume non-distracting voice-first mix.",
+      "categories": [
+        "tutorial",
+        "howto",
+        "coding",
+        "python",
+        "software",
+        "guide",
+        "education",
+        "workflow"
+      ],
+      "character_engine": "none",
+      "broll_priority": "screenshots_and_screen_clips",
+      "cut_interval_sec": [
+        3.0,
+        6.0
+      ],
+      "camera_rig": {
+        "dolly_push_pct": 0.09,
+        "handheld_amp_px": 0.0,
+        "parallax_fg_mult": 1.2,
+        "dof_blur_radius": 0.0
+      },
+      "color_grade": {
+        "name": "slate_tutorial_crisp",
+        "brightness": 0.0,
+        "contrast": 1.08,
+        "saturation": 1.04,
+        "shadow_tint_rgb": [
+          12,
+          18,
+          28
+        ],
+        "highlight_tint_rgb": [
+          230,
+          244,
+          255
+        ],
+        "vignette_strength": 0.3,
+        "grain_sigma": 0.0
+      },
+      "atmosphere_fx": {
+        "light_rays": false,
+        "floating_dust": false,
+        "embers": false,
+        "firelight_flicker": false,
+        "drifting_clouds": false,
+        "hud_grid": true
+      },
+      "transition": {
+        "type": "smooth_slide_blend",
+        "duration_sec": 0.32
+      },
+      "overlay_style": {
+        "mode": "tutorial_focus_card",
+        "accent_rgb": [
+          52,
+          211,
+          153
+        ],
+        "card_bg_rgb": [
+          13,
+          17,
+          26
+        ],
+        "font_primary": "segoeuib.ttf",
+        "font_secondary": "consolab.ttf"
+      },
+      "subtitle_style": {
+        "font_name": "Segoe UI",
+        "font_size": 56,
+        "primary_colour": "&H00F8FAFC",
+        "outline_colour": "&H000D111A",
+        "back_colour": "&H900D111A",
+        "border_style": 1,
+        "outline": 3,
+        "shadow": 2,
+        "margin_v": 235
+      },
+      "sfx_profile": {
+        "opening": "ui_pop_crisp",
+        "transition": "cinematic_whoosh",
+        "accent": "ui_pop_crisp",
+        "outro": "warm_chime_cta",
+        "music_gain": 0.1
+      },
+      "style_dir": "styles/educational-tutorial"
+    }
+  }
+}

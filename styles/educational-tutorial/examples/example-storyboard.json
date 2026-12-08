@@ -1,0 +1,88 @@
+{
+  "project_id": "EX-TUTORIAL-CLI",
+  "title": "Core Engine Tutorial — Validate & Render in 2 Steps",
+  "topic": "Faceless Python Video CLI Walkthrough",
+  "visual_style_preset": "educational_tutorial",
+  "format": "short",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "target_duration_sec": 13,
+  "language": "Hinglish",
+  "hook": "Sirf do steps me apna Python AI video project validate aur render karna seekhein!",
+  "cta": "Aise coding tutorials ke liye our channel ko subscribe karein!",
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "section": "Step 1 UI Focus Highlight",
+      "narration_text": "Step one me workspace panel par validate pipeline button click karke schema check karein!",
+      "voiceover_text": "Step one में workspace panel पर validate pipeline button click करके schema check करें!",
+      "visual_prompt": "Workspace control panel UI screenshot with emerald spotlight rectangle, moving mouse cursor, and click ripple",
+      "visual_type": "screen-capture",
+      "asset_path": "styles/educational-tutorial/assets/tutorial_ui_screen.png",
+      "presenter_mode": "none",
+      "camera_motion": "static",
+      "transition_in": "none",
+      "on_screen_text": "STEP 1: UI CLICK",
+      "hybrid_overlay": {
+        "type": "ui_focus_highlight",
+        "step": "STEP 01",
+        "title": "VALIDATE WORKSPACE UI",
+        "subtitle": "Click Run & Validate Pipeline button",
+        "target_box": [
+          192,
+          936,
+          696,
+          140
+        ]
+      },
+      "duration_hint_sec": 5.5,
+      "sfx_cue": "ui_pop_crisp"
+    },
+    {
+      "scene_id": "scene_02",
+      "section": "Step 2 Terminal Command",
+      "narration_text": "Step two me terminal par core_render command chalayein aur aapka MP4 export tayyar ho jayega!",
+      "voiceover_text": "Step two में terminal पर core_render command चलाएँ और आपका MP4 export तैयार हो जाएगा!",
+      "visual_prompt": "Clean dark IDE backdrop with live line-by-line terminal command visualization",
+      "visual_type": "graphic-card",
+      "asset_path": "styles/educational-tutorial/assets/tutorial_ide_backdrop.png",
+      "presenter_mode": "none",
+      "camera_motion": "static",
+      "transition_in": "smooth_slide_blend",
+      "on_screen_text": "STEP 2: CLI RENDER",
+      "hybrid_overlay": {
+        "type": "code_terminal",
+        "title": "PYTHON CLI EXECUTION",
+        "shell_label": "POWERSHELL 5.1",
+        "lines": [
+          "$ python validate_storyboard.py --storyboard sb.json",
+          "[OK] Storyboard valid: format=short",
+          "$ python core_render.py --style style-config.json",
+          "[PASS] Exported 1080x1920 @ 30fps (-13.4 LUFS)"
+        ]
+      },
+      "duration_hint_sec": 6.0,
+      "sfx_cue": "ui_pop_crisp"
+    },
+    {
+      "scene_id": "scene_03",
+      "section": "Tutorial Recap CTA",
+      "narration_text": "Aise coding tutorials ke liye our channel ko subscribe karein!",
+      "voiceover_text": "ऐसे coding tutorials के लिए our channel को subscribe करें!",
+      "visual_prompt": "Checklist backdrop with emerald Tutorial outro CTA card",
+      "visual_type": "graphic-card",
+      "asset_path": "styles/educational-tutorial/assets/tutorial_ide_backdrop.png",
+      "presenter_mode": "none",
+      "camera_motion": "dolly_out",
+      "transition_in": "smooth_slide_blend",
+      "on_screen_text": "YOUR CHANNEL NAME",
+      "hybrid_overlay": {
+        "type": "cta_outro",
+        "title": "YOUR CHANNEL NAME",
+        "subtitle": "PRACTICE & SUBSCRIBE"
+      },
+      "duration_hint_sec": 3.5,
+      "sfx_cue": "warm_chime_cta"
+    }
+  ]
+}
