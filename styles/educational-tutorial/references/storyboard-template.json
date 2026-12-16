@@ -9,7 +9,7 @@
   "target_duration_sec": 45,
   "language": "Hinglish",
   "hook": "<Clear learning objective hook promising what viewer learns in under 45s>",
-  "cta": "Full source guides ke liye like aur our channel ko subscribe zaroor karein!",
+  "cta": "Full source guides ke liye like aur hamare channel ko subscribe zaroor karein!",
   "scenes": [
     {
       "scene_id": "scene_01",
@@ -62,8 +62,8 @@
     {
       "scene_id": "scene_03",
       "section": "Recap & CTA",
-      "narration_text": "Full source guides ke liye like aur our channel ko subscribe zaroor karein!",
-      "voiceover_text": "Full source guides के लिए like और our channel को subscribe ज़रूर करें!",
+      "narration_text": "Full source guides ke liye like aur hamare channel ko subscribe zaroor karein!",
+      "voiceover_text": "Full source guides के लिए like और हमारे channel को subscribe ज़रूर करें!",
       "visual_prompt": "Recap checklist canvas with clear Tutorial CTA card",
       "visual_type": "graphic-card",
       "asset_path": "05-Visual-Assets/Graphics/<project_id>/ide_backdrop.png",

@@ -21,6 +21,11 @@
 - **Overlays & Captions:** Minimalist editorial lower-thirds (`doc_lower_third`, amber-gold `#E4B25C` accent, Georgia serif subtitles).
 - **Audio & SFX:** Sub-bass opener (`doc_sub_boom`), crisp `cinematic_whoosh` transitions, `quill_write_soft` emphasis cues.
 
+## Verified Scope & Limitations (v1.0.3)
+
+- **Tested Capabilities:** Multi-cut moving `.webm` B-roll segments (`sub_shots`), `netflix_teal_amber` LUT grading, floating dust + light rays, `optical_light_leak` transitions, `doc_lower_third` banners, `comparison_split` cards, Georgia subtitles, and `doc_sub_boom` / `cinematic_whoosh` SFX (`h264_qsv` `1080x1920 @ 30fps`).
+- **Limitations:** Automated Wikimedia Commons fetching (`scripts/stock_fetcher.py`) requires live internet access and was not executed in offline regression tests; creators must check `stock_metadata.json` for `CC-BY` attributions when using downloaded B-roll.
+
 ## Quick Render Command
 
 ```bash

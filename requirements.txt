@@ -1,18 +1,24 @@
 # ==============================================================================
-# AI Video Studio v1.0.2 — Python Package Requirements
-# All third-party packages are installed separately by the viewer under their
-# own upstream licenses (NOT bundled in the release archive).
+# AI Video Studio v1.0.3 — Python Package Requirements
+# Minimum Supported Python: >= 3.11 (aligned with onnxruntime 1.32.0)
+# Verified on Windows Python 3.14.2 & 3.14.10; Python 3.11-3.13 untested.
+# All third-party Python packages are installed separately by the viewer under
+# their own upstream licenses (NOT bundled in the release archive).
 # ==============================================================================
 
 # CLASS A — REQUIRED (Core Studio compositing, thumbnails, frame buffers)
 pillow>=10.0.0     # MIT-CMU License
 numpy>=1.24.0      # BSD-3-Clause License
 
-# CLASS B / OPTIONAL — TEXT-TO-SPEECH
-# External Online TTS Client (rany2/edge-tts is LGPL-3.0-only; Microsoft Edge
-# Read Aloud consumer endpoint terms REQUIRE USER REVIEW before commercial use —
-# see VOICE-MODEL-LICENSES.md):
-edge-tts>=6.1.0
+# BUNDLED OFFLINE HINDI TTS RUNTIME (voice-packs/indic-tiny-tts-hindi)
+# ONNX Runtime is MIT-licensed (upstream v1.32.0 Requires-Python >= 3.11;
+# verified on Windows CPU with Python 3.14.2 & 3.14.10 cp314; Python 3.11-3.13 untested).
+onnxruntime>=1.17.0  # MIT License
+
+# OPTIONAL — EXTERNAL ONLINE TTS CLIENT
+# rany2/edge-tts is LGPL-3.0-only; Microsoft Edge Read Aloud consumer endpoint
+# terms REQUIRE USER REVIEW before commercial use — see VOICE-MODEL-LICENSES.md.
+# edge-tts>=6.1.0
 
 # Optional Offline Hindi Candidate (Oomni/mithi-v2-flash):
 # Weights & run.py are Apache 2.0, downloaded separately into an isolated env.

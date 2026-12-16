@@ -162,8 +162,8 @@ def render_themed_overlay(
             d.text((card_w // 2, 120), str(spec.get("subtitle", "")), font=load_font(28, f_sec, bold=False), fill=(238, 242, 248, int(245 * pop)), anchor="mm")
         return layer, (left_x, 96)
 
-    if kind == "title_banner":
-        if mode == "kinetic_word_burst":
+    if kind in {"title_banner", "doc_lower_third"}:
+        if kind == "title_banner" and mode == "kinetic_word_burst":
             layer = Image.new("RGBA", (card_w, 220), (0, 0, 0, 0))
             d = ImageDraw.Draw(layer, "RGBA")
             pop = ease_out_cubic(min(1.0, progress / 0.18))
@@ -171,15 +171,17 @@ def render_themed_overlay(
             d.text((card_w // 2, 100), str(spec.get("title", "TOPIC")).upper()[:26], font=load_font(56, f_pri), fill=(*accent, int(255 * pop)), anchor="mm")
             return layer, (left_x, 145)
 
-        ch = 162 if mode == "doc_lower_third" else 194
+        use_lower_third = (kind == "doc_lower_third") or (mode == "doc_lower_third")
+        ch = 162 if use_lower_third else 194
         layer = Image.new("RGBA", (card_w, ch), (0, 0, 0, 0))
         d = ImageDraw.Draw(layer, "RGBA")
         pop = ease_out_cubic(min(1.0, progress / 0.28))
-        _draw_chrome(d, mode, card_w, ch - 4, bg, accent, pop, t)
-        if mode == "doc_lower_third":
+        _draw_chrome(d, "doc_lower_third" if kind == "doc_lower_third" else mode, card_w, ch - 4, bg, accent, pop, t)
+        if use_lower_third:
+            sub_txt = str(spec.get("subtitle", "")).strip() or str(spec.get("tag", "")).strip()
             d.text((36, 52), str(spec.get("title", "TOPIC")).upper(), font=load_font(44, f_pri), fill=(248, 245, 236, int(255 * pop)), anchor="lm")
             d.line([(36, 86), (36 + int(360 * pop), 86)], fill=(*accent, int(220 * pop)), width=2)
-            d.text((36, 118), str(spec.get("subtitle", "")), font=load_font(26, f_sec, bold=False), fill=(*accent, int(245 * pop)), anchor="lm")
+            d.text((36, 118), sub_txt, font=load_font(26, f_sec, bold=False), fill=(*accent, int(245 * pop)), anchor="lm")
             return layer, (left_x, 128)
         d.text((card_w // 2, 66), str(spec.get("title", "TOPIC")).upper(), font=load_font(52, f_pri), fill=(*accent, int(255 * pop)), anchor="mm")
         d.text((card_w // 2, 130), str(spec.get("subtitle", "")), font=load_font(28, f_sec, bold=False), fill=(238, 242, 248, int(245 * pop)), anchor="mm")
@@ -196,7 +198,7 @@ def render_themed_overlay(
         return layer, (left_x, 130)
 
     # Multi-item informational widgets (now supported across ALL presets cleanly!)
-    card_h = 610 if is_short else 540
+    card_h = 610 if is_short else 576
     layer = Image.new("RGBA", (card_w, card_h), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer, "RGBA")
     _draw_chrome(d, mode, card_w, card_h, bg, accent, 1.0, t)

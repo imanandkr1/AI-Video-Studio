@@ -20,6 +20,19 @@ PROJECT_ROOT = detect_workspace_root()
 DEFAULT_SFX_DIR = Path(os.environ.get("VIDEO_SFX_DIR", "").strip() or (PROJECT_ROOT / "07-Audio" / "Sound-Effects"))
 
 
+def resolve_sfx_dir(sfx_dir: Path | None, workspace: Path | None) -> Path:
+    """Resolve SFX directory cleanly relative to workspace before falling back to CWD."""
+    if sfx_dir is not None:
+        return sfx_dir
+    for key in ("AVS_SFX_DIR", "VIDEO_SFX_DIR"):
+        env_sfx = os.environ.get(key, "").strip()
+        if env_sfx:
+            return Path(env_sfx).expanduser()
+    if workspace is not None:
+        return workspace / "07-Audio" / "Sound-Effects"
+    return DEFAULT_SFX_DIR
+
+
 def compute_audio_envelope(wav_path: Path, total_frames: int, fps: int = 30) -> np.ndarray:
     """Compute smoothed normalized RMS vocal energy per frame for subtle head/brow animation."""
     with wave.open(str(wav_path), "rb") as wf:

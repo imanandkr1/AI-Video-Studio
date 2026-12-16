@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -15,6 +16,8 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from _studio_paths import (  # noqa: E402
     REFERENCES_DIR,
+    SKILL_ROOT,
+    VOICE_PACKS_DIR,
     detect_workspace_root,
     ensure_utf8_stdio,
     resolve_executable,
@@ -25,6 +28,10 @@ DEFAULT_FFMPEG = resolve_executable("FFMPEG_EXE", ("ffmpeg.exe", "ffmpeg"))
 DEFAULT_FFPROBE = resolve_executable("FFPROBE_EXE", ("ffprobe.exe", "ffprobe"))
 DEFAULT_VOICE_ENV_PY = resolve_path_setting("VOICE_ENV_PYTHON", Path(sys.executable))
 DEFAULT_MITHI_ENV_PY = resolve_path_setting("MITHI_ENV_PYTHON", Path(sys.executable))
+DEFAULT_INDIC_TINY_MODELS_DIR = resolve_path_setting(
+    "INDIC_TINY_MODELS_DIR",
+    VOICE_PACKS_DIR / "indic-tiny-tts-hindi",
+)
 DEFAULT_PIPER_MODELS_DIR = resolve_path_setting("PIPER_MODELS_DIR", REFERENCES_DIR / "models" / "piper")
 DEFAULT_KOKORO_MODELS_DIR = resolve_path_setting("KOKORO_MODELS_DIR", REFERENCES_DIR / "models" / "kokoro")
 DEFAULT_MITHI_MODELS_DIR = resolve_path_setting("MITHI_MODELS_DIR", REFERENCES_DIR / "models" / "mithi-v2-flash")
@@ -33,7 +40,13 @@ DEFAULT_PROFILE_PATH = REFS_DIR / "voice-profile.json"
 DEFAULT_DICT_PATH = REFS_DIR / "pronunciation-dict.json"
 CUSTOM_EXTS = (".wav", ".mp3", ".m4a", ".aac", ".ogg", ".flac")
 MAX_SENTENCE_PAUSE_SEC = 0.42
-CONTINUOUS_MODES = {"edge-tts", "piper", "kokoro", "mithi"}
+CONTINUOUS_MODES = {"edge-tts", "piper", "kokoro", "mithi", "indic-tiny-tts"}
+INDIC_TINY_VOICE_MAP = {
+    "hi_m": "male",
+    "male": "male",
+    "hi_f": "female",
+    "female": "female",
+}
 
 
 def probe_audio_info(ffprobe: Path, media_path: Path) -> dict[str, object]:
@@ -98,14 +111,18 @@ def apply_pronunciation_dict(text: str, replacements: dict[str, str], voice: str
     for src, target in replacements.items():
         if is_en_voice and re.search(r"[\u0900-\u097F]", target):
             continue
+        flags = 0 if (src.isupper() or any(ch.isdigit() for ch in src) or len(src) <= 3) else re.IGNORECASE
         pattern = rf"(?<!\w){re.escape(src)}(?!\w)"
-        result = re.sub(pattern, target, result)
+        result = re.sub(pattern, target, result, flags=flags)
+    # Preserve natural pauses across blank-line paragraph breaks in long multi-paragraph scripts.
+    para_sep = "। " if (not is_en_voice and re.search(r"[\u0900-\u097F]", result)) else ". "
+    result = re.sub(r"(?<![।.!?,;:\-])\s*\r?\n\s*\r?\n+\s*", para_sep, result)
     return re.sub(r"\s+", " ", result).strip()
 
 
 def split_sentences(text: str) -> list[str]:
-    """Split narration text into natural sentences preserving Hindi danda and standard punctuation."""
-    parts = [p.strip() for p in re.split(r"(?<=[।.!?])\s+", text.strip()) if p.strip()]
+    """Split narration text into natural sentences preserving Hindi danda, punctuation, and paragraph breaks."""
+    parts = [p.strip() for p in re.split(r"(?<=[।.!?])\s+|\s*\r?\n\s*\r?\n+\s*", text.strip()) if p.strip()]
     return parts or [text.strip()]
 
 
@@ -251,9 +268,40 @@ def resolve_mithi_dir(models_dir: Path | None) -> Path:
     return base
 
 
+def resolve_indic_tiny_dir(models_dir: Path | None, profile: dict | None = None) -> Path:
+    cfg_dir = str((profile or {}).get("indic_tiny_models_dir") or "").strip()
+    base = models_dir or (Path(cfg_dir).expanduser() if cfg_dir else DEFAULT_INDIC_TINY_MODELS_DIR)
+    required = (
+        "config.json",
+        "onnx/onnx_manifest.json",
+        "onnx/text_encoder.onnx",
+        "onnx/flow_decoder.onnx",
+        "onnx/vocoder.onnx",
+        "indic_tiny_tts/export/onnx_infer.py",
+    )
+    missing = [rel for rel in required if not (base / rel).is_file()]
+    if missing:
+        raise FileNotFoundError(
+            f"Bundled indic-tiny-tts-hindi ONNX voice pack incomplete in {base}; missing: {missing}"
+        )
+    return base
+
+
+def resolve_indic_tiny_voice(voice: str) -> str:
+    mapped = INDIC_TINY_VOICE_MAP.get(voice.strip().lower())
+    if not mapped:
+        raise ValueError(
+            f"Unsupported indic-tiny-tts voice {voice!r}. Supported voices: hi_M (male), hi_F (female)."
+        )
+    return mapped
+
+
 _OFFLINE_WORKER_CODE = r"""
-import json, sys, wave, numpy as np
+import importlib.abc, json, os, sys, wave, numpy as np
 from pathlib import Path
+
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
 
 job = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 engine = job["engine"]
@@ -297,6 +345,31 @@ elif engine == "mithi":
         lang = job.get("lang", "hi")
         parts = [mithi.synth_sentence(p, lang, job["voice"]).astype(np.float32) for p in mithi.split(sent, lang)]
         return np.concatenate(parts) if parts else np.zeros(int(sr * 0.1), dtype=np.float32)
+elif engine == "indic-tiny-tts":
+    class _BlockRomanisedFinder(importlib.abc.MetaPathFinder):
+        def find_spec(self, fullname, path=None, target=None):
+            if "romanised" in fullname.lower():
+                raise ImportError(f"Blocked CC-BY-SA romanised helper module: {fullname}")
+            return None
+    sys.meta_path.insert(0, _BlockRomanisedFinder())
+    sys.path.insert(0, job["model_dir"])
+    from indic_tiny_tts import TinyTTSOnnx
+    threads = int(job.get("threads", 4))
+    seed = int(job.get("seed", 42))
+    tts = TinyTTSOnnx(job["model_dir"], threads=threads, providers=["CPUExecutionProvider"])
+    # Enforce clean-lexicon MIT/Unicode-3.0 latin-v1 path with Romanised-Hindi disabled.
+    fe = dict(tts.config.get("frontend") or {})
+    if fe.get("romanised") not in (None, "off"):
+        raise RuntimeError(f"Romanised mode must remain disabled, got {fe.get('romanised')!r}")
+    fe["cleaner"] = "inference"
+    fe["latin_reading"] = "latin-v1"
+    fe["romanised"] = "off"
+    tts.set_frontend(fe)
+    sr = tts.sample_rate
+    model_voice = job["model_voice"]
+    def gen(sent):
+        arr = tts.synthesize(sent, voice=model_voice, speed=speed, seed=seed)
+        return np.asarray(arr, dtype=np.float32)
 else:
     raise ValueError(f"Unsupported offline engine: {engine}")
 
@@ -327,6 +400,16 @@ with wave.open(job["raw_wav"], "wb") as wf:
     wf.setsampwidth(2)
     wf.setframerate(sr)
     wf.writeframes(pcm.tobytes())
+if engine == "indic-tiny-tts":
+    for blocked in (
+        "indic_tiny_tts.textnorm.romanised",
+        "indic_tiny_tts.textnorm._lexsrc",
+        "indic_tiny_tts.textnorm._caps_words",
+        "indic_tiny_tts.textnorm.latin",
+        "indic_tiny_tts.textnorm.en",
+        "indic_tiny_tts.frontend.en_infer",
+    ):
+        assert blocked not in sys.modules, f"Unexpected uncertain/excluded module loaded: {blocked}"
 Path(job["boundaries_json"]).write_text(json.dumps(bounds, ensure_ascii=False, indent=2), encoding="utf-8")
 """
 
@@ -340,12 +423,15 @@ def run_offline_neural_tts(
     raw_wav: Path,
     boundaries_json: Path,
     models_dir: Path | None = None,
+    seed: int = 42,
+    profile: dict | None = None,
 ) -> list[dict[str, object]]:
-    """Run Piper or Kokoro ONNX inside isolated voice-env with single model load and sentence timings."""
+    """Run local ONNX/neural TTS inside the configured Python env with single model load and sentence timings."""
     payload: dict[str, object] = {
         "engine": engine,
         "voice": voice,
         "speed": parse_rate_scale(rate),
+        "seed": int(seed),
         "sentences": split_sentences(text),
         "raw_wav": str(raw_wav),
         "boundaries_json": str(boundaries_json),
@@ -360,12 +446,23 @@ def run_offline_neural_tts(
     elif engine == "mithi":
         payload["model_dir"] = str(resolve_mithi_dir(models_dir))
         payload["lang"] = "hi"
+    elif engine == "indic-tiny-tts":
+        payload["model_dir"] = str(resolve_indic_tiny_dir(models_dir, profile=profile))
+        payload["model_voice"] = resolve_indic_tiny_voice(voice)
+        payload["threads"] = 4
 
     job_json = raw_wav.with_suffix(".job.json")
     job_json.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    proc = subprocess.run([str(voice_python), "-c", _OFFLINE_WORKER_CODE, str(job_json)], capture_output=True, text=True)
+    proc = subprocess.run([str(voice_python), "-B", "-c", _OFFLINE_WORKER_CODE, str(job_json)], capture_output=True, text=True)
     if proc.returncode != 0 or not raw_wav.is_file() or raw_wav.stat().st_size == 0:
-        raise RuntimeError(f"{engine} synthesis failed (strict policy: NO fallback to Ravi).\nSTDERR: {proc.stderr.strip()}")
+        err_detail = proc.stderr.strip()
+        if engine == "indic-tiny-tts" and "No module named" in err_detail and ("onnxruntime" in err_detail or "numpy" in err_detail):
+            raise RuntimeError(
+                f"Missing runtime package for indic-tiny-tts in {voice_python} (strict policy: NO silent install or Ravi fallback).\n"
+                "Run `python scripts/setup_check.py --tts-mode indic-tiny-tts --install-python-deps --confirm-install` after user approval.\n"
+                f"STDERR: {err_detail}"
+            )
+        raise RuntimeError(f"{engine} synthesis failed (strict policy: NO fallback to Ravi).\nSTDERR: {err_detail}")
     return json.loads(boundaries_json.read_text(encoding="utf-8"))
 
 
@@ -379,10 +476,23 @@ def synthesize_continuous_stream(
     raw_audio: Path,
     boundaries_json: Path,
     models_dir: Path | None = None,
+    seed: int = 42,
+    profile: dict | None = None,
 ) -> list[dict[str, object]]:
     if mode == "edge-tts":
         return run_edge_tts_stream(voice_python, speech_text, voice, rate, pitch, raw_audio, boundaries_json)
-    return run_offline_neural_tts(voice_python, mode, speech_text, voice, rate, raw_audio, boundaries_json, models_dir=models_dir)
+    return run_offline_neural_tts(
+        voice_python,
+        mode,
+        speech_text,
+        voice,
+        rate,
+        raw_audio,
+        boundaries_json,
+        models_dir=models_dir,
+        seed=seed,
+        profile=profile,
+    )
 
 
 def normalize_continuous_master(
@@ -578,21 +688,58 @@ def find_custom_audio(custom_dir: Path, scene_id: str) -> Path | None:
     return None
 
 
-def resolve_env_python(args: argparse.Namespace, profile: dict, mode: str) -> Path:
+def _python_has_modules(py_exe: Path, mods: tuple[str, ...]) -> bool:
+    if not py_exe.is_file():
+        return False
+    if py_exe.resolve() == Path(sys.executable).resolve():
+        import importlib.util
+
+        return all(importlib.util.find_spec(m) is not None for m in mods)
+    code = "import importlib; " + "; ".join(f"importlib.import_module({m!r})" for m in mods)
+    try:
+        proc = subprocess.run([str(py_exe), "-B", "-c", code], capture_output=True, text=True, timeout=8)
+        return proc.returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def resolve_env_python(args: argparse.Namespace, profile: dict, mode: str, workspace: Path | None = None) -> Path:
     if args.edge_python:
         return args.edge_python
     if mode == "mithi":
         cfg = str(profile.get("mithi_env_python") or "").strip()
         return Path(cfg).expanduser() if cfg else DEFAULT_MITHI_ENV_PY
+    if mode == "indic-tiny-tts":
+        for key in ("indic_tiny_env_python", "env_python"):
+            cfg = str(profile.get(key) or "").strip()
+            if cfg:
+                return Path(cfg).expanduser()
+        for env_key in ("INDIC_TINY_ENV_PYTHON", "VOICE_ENV_PYTHON"):
+            env_val = os.environ.get(env_key, "").strip()
+            if env_val:
+                return Path(env_val).expanduser()
+        ws = workspace or detect_workspace_root(args.workspace, storyboard_path=args.storyboard)
+        candidates = [
+            Path(sys.executable),
+            ws / ".venv" / "Scripts" / "python.exe",
+            ws / ".venv" / "bin" / "python",
+            ws / "venv" / "Scripts" / "python.exe",
+            ws / "venv" / "bin" / "python",
+            SKILL_ROOT / ".venv" / "Scripts" / "python.exe",
+            SKILL_ROOT / ".venv" / "bin" / "python",
+        ]
+        for cand in candidates:
+            if _python_has_modules(cand, ("onnxruntime", "numpy")):
+                return cand
     cfg = str(profile.get("env_python") or "").strip()
     return Path(cfg).expanduser() if cfg else DEFAULT_VOICE_ENV_PY
 
 
-def resolve_voice_and_env(args: argparse.Namespace, mode: str) -> tuple[str, Path, str, str]:
+def resolve_voice_and_env(args: argparse.Namespace, mode: str, workspace: Path | None = None) -> tuple[str, Path, str, str]:
     profile = {}
     if args.profile.is_file():
         profile = json.loads(args.profile.read_text(encoding="utf-8"))
-    voice_py = resolve_env_python(args, profile, mode)
+    voice_py = resolve_env_python(args, profile, mode, workspace=workspace)
     voice = args.voice or profile.get("default_voice")
     default_rate = "+0%" if mode in CONTINUOUS_MODES else "0"
     rate = args.rate or profile.get("rate", default_rate)
@@ -606,8 +753,8 @@ def resolve_voice_and_env(args: argparse.Namespace, mode: str) -> tuple[str, Pat
 
 
 def parse_audition_entry(entry: str, default_mode: str) -> tuple[str, str]:
-    """Allow optional 'engine:voice' specs (e.g. mithi:satvik) alongside bare voice names."""
-    for prefix in ("edge-tts:", "piper:", "kokoro:", "mithi:"):
+    """Allow optional 'engine:voice' specs (e.g. indic-tiny-tts:hi_M, mithi:satvik) alongside bare voice names."""
+    for prefix in ("indic-tiny-tts:", "edge-tts:", "piper:", "kokoro:", "mithi:"):
         if entry.lower().startswith(prefix):
             return prefix[:-1], entry[len(prefix) :]
     return default_mode, entry
@@ -626,9 +773,12 @@ def run_audition(args: argparse.Namespace, replacements: dict[str, str], base_mo
     )
     out_dir = (args.out_dir or Path.cwd() / "auditions").expanduser().resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
+    workspace = detect_workspace_root(args.workspace, storyboard_path=args.storyboard)
 
     profile = json.loads(args.profile.read_text(encoding="utf-8")) if args.profile.is_file() else {}
-    if base_mode == "edge-tts":
+    if base_mode == "indic-tiny-tts":
+        print("[NOTICE] indic-tiny-tts runs offline ONNX (Devanagari + clean MIT latin-v1; acoustic weights CC-BY-4.0 — credit model & AI4Bharat Rasa).")
+    elif base_mode == "edge-tts":
         print("[NOTICE] edge-tts connects to Microsoft Edge Read Aloud (external online service; review terms before commercial use).")
     elif base_mode == "piper":
         print("[WARNING] Piper Hindi voices may carry CC-BY-NC-SA 4.0 non-commercial or IndicTTS terms - check VOICE-MODEL-LICENSES.md.")
@@ -636,6 +786,7 @@ def run_audition(args: argparse.Namespace, replacements: dict[str, str], base_mo
         print("[WARNING] Kokoro Hindi support is unverified locally (upstream Grade C; relies on GPL-3.0 espeak-ng).")
 
     default_audition = {
+        "indic-tiny-tts": ["hi_M", "hi_F"],
         "edge-tts": ["hi-IN-MadhurNeural", "hi-IN-SwaraNeural", "en-IN-PrabhatNeural"],
         "piper": [],
         "kokoro": [],
@@ -663,7 +814,7 @@ def run_audition(args: argparse.Namespace, replacements: dict[str, str], base_mo
         if v_mode not in CONTINUOUS_MODES:
             reports.append({"engine": v_mode, "voice": voice, "status": "FAILED", "qc_passed": False, "error": f"Unsupported audition engine: {v_mode}"})
             continue
-        voice_py = resolve_env_python(args, profile, v_mode)
+        voice_py = resolve_env_python(args, profile, v_mode, workspace=workspace)
         if not voice_py.is_file():
             reports.append({"engine": v_mode, "voice": voice, "status": "FAILED", "qc_passed": False, "error": f"Isolated Python env missing: {voice_py}"})
             continue
@@ -686,6 +837,8 @@ def run_audition(args: argparse.Namespace, replacements: dict[str, str], base_mo
                 raw_audio,
                 bounds_json,
                 models_dir=args.models_dir,
+                seed=args.seed,
+                profile=profile,
             )
             normalize_continuous_master(args.ffmpeg, args.ffprobe, raw_audio, norm_wav, bounds)
             qc = run_audio_qc(args.ffmpeg, args.ffprobe, norm_wav)
@@ -720,13 +873,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Generate natural continuous voiceover or voice auditions.")
     parser.add_argument("--storyboard", type=Path, default=None)
     parser.add_argument("--workspace", type=Path, default=None)
-    parser.add_argument("--mode", choices=["edge-tts", "piper", "kokoro", "mithi", "custom", "sapi", "winrt"], default=None)
+    parser.add_argument("--mode", choices=["indic-tiny-tts", "edge-tts", "piper", "kokoro", "mithi", "custom", "sapi", "winrt"], default=None)
     parser.add_argument("--voice", default=None)
     parser.add_argument("--rate", default=None, help="rate e.g. +0%%, +6%%, -5%%, or 1.05 (int for sapi)")
     parser.add_argument("--pitch", default=None, help="edge-tts pitch e.g. +0Hz, -2Hz")
+    parser.add_argument("--seed", type=int, default=42, help="Deterministic synthesis seed (indic-tiny-tts)")
     parser.add_argument("--models-dir", type=Path, default=None)
     parser.add_argument("--custom-dir", type=Path, default=None)
-    parser.add_argument("--edge-python", type=Path, default=None)
+    parser.add_argument("--voice-python", "--edge-python", dest="edge_python", type=Path, default=None)
     parser.add_argument("--profile", type=Path, default=DEFAULT_PROFILE_PATH)
     parser.add_argument("--pronunciation-dict", type=Path, default=DEFAULT_DICT_PATH)
     parser.add_argument("--ffmpeg", type=Path, default=DEFAULT_FFMPEG)
@@ -744,7 +898,7 @@ def main() -> int:
         return 1
 
     profile = json.loads(args.profile.read_text(encoding="utf-8")) if args.profile.is_file() else {}
-    mode = args.mode or str(profile.get("engine") or "edge-tts")
+    mode = args.mode or str(profile.get("engine") or "indic-tiny-tts")
 
     replacements = load_pronunciation_dict(args.pronunciation_dict)
     if args.audition:
@@ -773,7 +927,7 @@ def main() -> int:
 
     if mode in CONTINUOUS_MODES:
         try:
-            voice, voice_py, rate, pitch = resolve_voice_and_env(args, mode)
+            voice, voice_py, rate, pitch = resolve_voice_and_env(args, mode, workspace=workspace)
         except ValueError as exc:
             print(f"[ERROR] {exc}")
             return 1
@@ -802,6 +956,8 @@ def main() -> int:
             raw_audio,
             bounds_json,
             models_dir=args.models_dir,
+            seed=args.seed,
+            profile=profile,
         )
         adj_bounds = normalize_continuous_master(args.ffmpeg, args.ffprobe, raw_audio, master_wav, raw_bounds)
 

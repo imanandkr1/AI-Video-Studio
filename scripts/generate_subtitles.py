@@ -74,7 +74,7 @@ def build_ass_header(fmt: str, style_id: str | None = None) -> str:
             border_style = int(sub.get("border_style", border_style))
             outline = int(sub.get("outline", outline))
             shadow = int(sub.get("shadow", shadow))
-            margin_v = int(sub.get("margin_v", margin_v))
+            margin_v = int(sub.get("margin_v", margin_v)) if fmt == "short" else int(sub.get("margin_v_long", margin_v))
 
     return (
         "[Script Info]\n"

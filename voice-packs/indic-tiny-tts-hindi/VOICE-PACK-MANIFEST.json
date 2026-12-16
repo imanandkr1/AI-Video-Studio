@@ -1,0 +1,196 @@
+{
+  "pack_id": "indic-tiny-tts-hindi",
+  "upstream_repo": "https://huggingface.co/sulabhkatiyar/indic-tiny-tts-hindi",
+  "pinned_revision": "0ec944736087f6815201c3efc6403e58b24ae091",
+  "upstream_build_code_sha": "gd0099827",
+  "upstream_runtime_version": "0.4.4",
+  "upstream_runtime_code_sha": "ge5ce8fe7",
+  "voices": {
+    "hi_M": "male",
+    "hi_F": "female"
+  },
+  "sample_rate_hz": 24000,
+  "romanised_hindi_mode": "disabled",
+  "romanised_data_bundled": false,
+  "weights_and_code_licenses": {
+    "acoustic_onnx": "CC-BY-4.0 (sulabhkatiyar/indic-tiny-tts-hindi; trained on ai4bharat/Rasa via sulabhkatiyar/indic-tts-mini-24k)",
+    "vocoder_onnx": "MIT (charactr/vocos-mel-24khz@0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21)",
+    "runtime_code": "MIT (Copyright (c) 2026 Sulabh Katiyar; minimal ONNX + latin_v1 + numbers + g2p_hi + _translit Python modules)",
+    "number_tables": "MIT (AI4Bharat indic-numtowords; textnorm/LICENSE-indic_numtowords)",
+    "letter_names": "MIT (Copyright (c) 2026 Sulabh Katiyar; textnorm/_translit/letters.py via _translit/NOTICE Section 2c)",
+    "cldr_daypart": "Unicode License v3 / Unicode-3.0 (cldr-json 49.0.0 DAYPART; textnorm/LICENSE-unicode-cldr)"
+  },
+  "excluded_upstream_components": [
+    "model.safetensors & vocoder.safetensors (PyTorch weights)",
+    "indic_tiny_tts/model/, vendor/, infer.py, latency.py (PyTorch-only runtime)",
+    "indic_tiny_tts/textnorm/romanised.py & _data/romanised/* (CC-BY-SA-4.0 Dakshina/Aksharantar excluded)",
+    "indic_tiny_tts/textnorm/_translit/lexicon/{as,bn,gu,hi,kn,ml,mr,or,pa,ta,te}.tsv.gz & MANIFEST.json",
+    "indic_tiny_tts/textnorm/_data/lexicon_tts_hi.tsv & caps_words.tsv",
+    "indic_tiny_tts/textnorm/latin.py, _lexsrc.py, _caps_words.py, en.py & frontend/en_infer.py",
+    "Non-CLDR, speech-corpus, per-language research, Wikipedia, Wiktionary, McGregor/Platts/Molesworth dictionary, CHANGELOG-only, and mixed 2nd-source tables formerly in _inference_tables.py (retains only INDIC_LANGS, MIT LETTERS, and Unicode-3.0 CLDR DAYPART)",
+    "assets/*.png & samples/*.wav (non-essential upstream media)"
+  ],
+  "package_version": "1.0.3-final-clean-candidate",
+  "bundled_file_count_excluding_manifest": 31,
+  "bundled_payload_bytes": 91440187,
+  "bundled_payload_mib": 87.2,
+  "onnx_weights_bytes": 91015127,
+  "onnx_weights_mib": 86.8,
+  "files": [
+    {
+      "path": "config.json",
+      "bytes": 3437,
+      "sha256": "a87aa7882e89eea48d32626a1fe013cd8a8b91adf2db8de76c1ca30e9e21e79c"
+    },
+    {
+      "path": "indic_tiny_tts/__init__.py",
+      "bytes": 644,
+      "sha256": "fd63868008003fab1521500255c4be8ef61eb91361f1a101571a87293d01980c"
+    },
+    {
+      "path": "indic_tiny_tts/constants.py",
+      "bytes": 721,
+      "sha256": "ae46974e7b9c310806fbbb3a1ef8be48fa527fbf41f9a74d45f568db77945ec8"
+    },
+    {
+      "path": "indic_tiny_tts/export/__init__.py",
+      "bytes": 321,
+      "sha256": "53cbbb1b65b1ac6810795b74c745c456ddc4410de689beda623def8cc954c196"
+    },
+    {
+      "path": "indic_tiny_tts/export/onnx_infer.py",
+      "bytes": 12833,
+      "sha256": "f6257466c3525540182643df901ca72a3108cfe631ef9bde4c2260c84f29027b"
+    },
+    {
+      "path": "indic_tiny_tts/frontend/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "indic_tiny_tts/frontend/textproc.py",
+      "bytes": 17726,
+      "sha256": "c8486733504c42e69fcf37296a308403befb11a375591e9c5ef3a6ee6b5d5734"
+    },
+    {
+      "path": "indic_tiny_tts/frontend/tokenizer.py",
+      "bytes": 6186,
+      "sha256": "879ff9cff5e363bb521015a7ee0eb5ef02a40bc4cf7f68492f2ebcf7049948b9"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/__init__.py",
+      "bytes": 21702,
+      "sha256": "d6b8fccc378cbeadc248d7bef7ea8efc974763a76e20a2c2562b417775ac9424"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/_inference_tables.py",
+      "bytes": 6741,
+      "sha256": "1fc397e28893eb2725c9c664bf04aae5d2bba38ca84d094a071b9877775be33f"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/_number_tables.py",
+      "bytes": 17932,
+      "sha256": "12c4ec4df3b77e1e0b8b2bda90e4e9770e113a22b75f1d2d647f11a88fe5f692"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/_translit/__init__.py",
+      "bytes": 266,
+      "sha256": "78c9fd9ccfd8726338565bbd1d7cd60b381e68bad3f5b2c544fb4b44a140598e"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/_translit/core.py",
+      "bytes": 7418,
+      "sha256": "f02d2522b4b5c198a2243c0d4beba484379ab6f08be9c9587ca1cf6956bf037b"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/_translit/letters.py",
+      "bytes": 11035,
+      "sha256": "4e011390d5178b81b32fd97dee42e2aeb6da063322c2e6553fbf2465bfedd849"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/_translit/NOTICE",
+      "bytes": 4800,
+      "sha256": "7fa26858d2284b409541050460cb4bb0a6900264ede5f720a459cf1bbaa1c50c"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/_translit/rules.py",
+      "bytes": 10201,
+      "sha256": "7c84b802084b33e513201a6253336dfbd800b8c505534ac6a13fc3901736a66e"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/core.py",
+      "bytes": 26439,
+      "sha256": "586c56c58293f2ceb0c51647fda71146da0a8781d19b7276273ced676a3a330e"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/g2p_hi.py",
+      "bytes": 20077,
+      "sha256": "f2ec8a71cf53a9671a7e0a2e45734e4ea9e9d885a0d79b59351b2678b594c50d"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/inference.py",
+      "bytes": 141889,
+      "sha256": "95621e8a4822c8fa548c566ec4003f6555659e1854dded76dfc7d64e597aa27f"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/latin_v1.py",
+      "bytes": 26106,
+      "sha256": "7459d43c85826ab2a1510ad3238d06b22311ca93b8ae7146f686210f2c3e7d9d"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/LICENSE-indic_numtowords",
+      "bytes": 1066,
+      "sha256": "acccd089884340580b7fc0935e888e75b80b159283cdcf4534af5be5fe131275"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/LICENSE-unicode-cldr",
+      "bytes": 2033,
+      "sha256": "220ba0e1c43b99530d2d5bdb892a99dca0989414f51ab695ecd90163eaa1ec3b"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/numbers.py",
+      "bytes": 37463,
+      "sha256": "5124942c90802b2d946e34202e8b59477db40e09210f0353f992b1899377d2f5"
+    },
+    {
+      "path": "indic_tiny_tts/textnorm/script.py",
+      "bytes": 12602,
+      "sha256": "40dab506698ccb4bddc06deec5ba596729c7bb3c3069ede0030823874bc269ab"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 4612,
+      "sha256": "0d0562f53216feb91c2afb5772ca5110e74bedc188879a0d1bae9afe7ad3d5aa"
+    },
+    {
+      "path": "onnx/flow_decoder.onnx",
+      "bytes": 19169253,
+      "sha256": "923a0472ec4d4c05c43bfc8ea512f8f762cf447b9f6ce1f01043144e1f6d1252"
+    },
+    {
+      "path": "onnx/onnx_manifest.json",
+      "bytes": 3117,
+      "sha256": "30ce6bb339f2d27b0aada791c57f4197b2dd9ddd7d710dbcb36eb095bd5f762f"
+    },
+    {
+      "path": "onnx/text_encoder.onnx",
+      "bytes": 17695838,
+      "sha256": "38df505ea822800d91a13bdc4a670f81ee964e9e0fe24a705590859fe7cfd08f"
+    },
+    {
+      "path": "onnx/vocoder.onnx",
+      "bytes": 54150036,
+      "sha256": "44d36238a761750447038895ab194e2378f6f4ba2c2d089a4766fa52810ef353"
+    },
+    {
+      "path": "README.md",
+      "bytes": 22927,
+      "sha256": "cd4f9739b653ecb6f637f61b3f4465b8823e5c9d48231b25d48fad2ec59d078f"
+    },
+    {
+      "path": "VOICE-PACK-NOTICES.md",
+      "bytes": 4766,
+      "sha256": "c077f25596682f69346db98cdf34c8a87c44917ec2ab42ad47b64f31f50c6b31"
+    }
+  ]
+}

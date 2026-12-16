@@ -1,8 +1,10 @@
 {
   "channel": "<Your Channel Name>",
-  "engine": "edge-tts",
+  "engine": "indic-tiny-tts",
   "env_python": "",
+  "indic_tiny_env_python": "",
   "mithi_env_python": "",
+  "indic_tiny_models_dir": "",
   "piper_models_dir": "",
   "kokoro_models_dir": "",
   "mithi_models_dir": "",
@@ -14,6 +16,8 @@
   "approved_voice_commercial_status": "pending_user_approval",
   "allow_silent_sapi_fallback": false,
   "recommended_voices": {
+    "indic-tiny-tts:hi_M": "CONDITIONAL (Bundled Offline Hindi Male | Attribution Required) — ONNX graphs from sulabhkatiyar/indic-tiny-tts-hindi (rev 0ec94473): acoustic weights CC-BY-4.0 (credit model + ai4bharat/Rasa), Vocos vocoder MIT, clean runtime/latin_v1 MIT, indic-numtowords MIT, Unicode-3.0 CLDR DAYPART. Devanagari narration; corpus/Wiki/Wiktionary/CMUdict/CC-BY-SA data excluded.",
+    "indic-tiny-tts:hi_F": "CONDITIONAL (Bundled Offline Hindi Female | Attribution Required) — ONNX graphs from sulabhkatiyar/indic-tiny-tts-hindi (rev 0ec94473): acoustic weights CC-BY-4.0 (credit model + ai4bharat/Rasa), Vocos vocoder MIT, clean runtime/latin_v1 MIT, indic-numtowords MIT, Unicode-3.0 CLDR DAYPART. Devanagari narration; corpus/Wiki/Wiktionary/CMUdict/CC-BY-SA data excluded.",
     "custom": "PASS — Human microphone / creator-owned WAV recordings (--mode custom). Zero external service or model restrictions.",
     "mithi:siddhant": "CONDITIONAL (Optional Offline Hindi) — Oomni/mithi-v2-flash weights are Apache 2.0; separate user install pulls GPL-3.0+ phonemizer-fork / espeakng-loader & LGPL num2words.",
     "mithi:nakul": "CONDITIONAL (Optional Offline Hindi) — Oomni/mithi-v2-flash weights are Apache 2.0 (see runtime stack notices in VOICE-MODEL-LICENSES.md).",
@@ -29,5 +33,5 @@
     "piper:hi_IN-rohan-medium (IndicTTS institutional terms — requires direct legal review)",
     "kokoro:* (Hindi unverified locally; upstream VOICES.md Grade C limited coverage; depends on GPL-3.0 espeak-ng)"
   ],
-  "note": "Run voice audition via generate_voiceover.py --audition first. Inspect VOICE-MODEL-LICENSES.md and set default_voice, engine, and approved_by_user=true ONLY after explicit user approval."
+  "note": "Bundled offline voices (indic-tiny-tts:hi_M, indic-tiny-tts:hi_F) require onnxruntime + numpy and explicit attribution (CC BY 4.0 model + Rasa). Run voice audition via generate_voiceover.py --audition first and set approved_by_user=true ONLY after explicit user approval."
 }

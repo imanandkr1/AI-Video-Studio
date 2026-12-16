@@ -12,6 +12,7 @@ SKILL_ROOT = SCRIPTS_ROOT.parent
 REFERENCES_DIR = SKILL_ROOT / "references"
 STYLES_DIR = SKILL_ROOT / "styles"
 TEMPLATES_DIR = SKILL_ROOT / "templates"
+VOICE_PACKS_DIR = SKILL_ROOT / "voice-packs"
 
 ALLOWED_STYLE_IDS = (
     "cinematic_documentary",
@@ -84,6 +85,8 @@ def resolve_executable(
 
     search_dirs: list[Path] = [
         SKILL_ROOT / "bin",
+        SKILL_ROOT / "tools" / "rhubarb",
+        SKILL_ROOT / "tools",
         Path.cwd() / "tools",
         *(extra_dirs or []),
         *standard_binary_dirs(),

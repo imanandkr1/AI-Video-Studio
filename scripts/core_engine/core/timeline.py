@@ -77,6 +77,24 @@ def load_character_rig_config(sprite_path: Path | None) -> dict:
     return {}
 
 
+def _resolve_shot_asset(
+    raw_asset: str | Path | None,
+    fallback_asset: str | Path | None,
+    sid: str,
+    workspace: Path | None,
+    manifest_map: dict[str, dict] | None,
+) -> Path | None:
+    """Resolve explicit asset path first, falling back to visual_manifest.json if missing."""
+    primary = resolve_asset_path(raw_asset or fallback_asset, workspace)
+    if primary and primary.is_file():
+        return primary
+    if manifest_map and sid in manifest_map:
+        cand = resolve_asset_path(manifest_map[sid].get("path"), workspace)
+        if cand and cand.is_file():
+            return cand
+    return primary
+
+
 def flatten_shots(
     timed_scenes: list[dict],
     sb_by_id: dict[str, dict],
@@ -107,7 +125,7 @@ def flatten_shots(
 
         for idx, sub in enumerate(sub_list):
             sub_dur = (s1 - cursor) if idx == len(sub_list) - 1 else dur * (float(sub.get("fraction", 1.0)) / total_frac)
-            ap = resolve_asset_path(sub.get("asset_path") or fallback_asset, workspace)
+            ap = _resolve_shot_asset(sub.get("asset_path"), fallback_asset, sid, workspace, manifest_map)
             fg = resolve_asset_path(sub.get("fg_character") or sb_sc.get("fg_character"), workspace)
             shots.append(
                 {

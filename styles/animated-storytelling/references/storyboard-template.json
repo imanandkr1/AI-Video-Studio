@@ -9,7 +9,7 @@
   "target_duration_sec": 45,
   "language": "Hinglish",
   "hook": "<Warm engaging Hinglish story hook>",
-  "cta": "Aisi saral jaankari ke liye video ko like aur our channel ko subscribe zaroor karein!",
+  "cta": "Aisi saral jaankari ke liye video ko like aur hamare channel ko subscribe zaroor karein!",
   "scenes": [
     {
       "scene_id": "scene_01",
@@ -57,8 +57,8 @@
     {
       "scene_id": "scene_03",
       "section": "Center Narrator CTA",
-      "narration_text": "Aisi saral jaankari ke liye video ko like aur our channel ko subscribe zaroor karein!",
-      "voiceover_text": "ऐसी सरल जानकारी के लिए वीडियो को like और our channel को subscribe ज़रूर करें!",
+      "narration_text": "Aisi saral jaankari ke liye video ko like aur hamare channel ko subscribe zaroor karein!",
+      "voiceover_text": "ऐसी सरल जानकारी के लिए वीडियो को like और हमारे channel को subscribe ज़रूर करें!",
       "visual_prompt": "Return presenter smoothly from PiP to center beneath Subscribe CTA card",
       "visual_type": "b-roll",
       "asset_path": "05-Visual-Assets/B-Roll/<project_id>/stock_01.webm",

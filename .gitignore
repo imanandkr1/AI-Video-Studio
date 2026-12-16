@@ -82,6 +82,7 @@ build/
 *credentials*.json
 *secret*
 *token*
+!voice-packs/indic-tiny-tts-hindi/indic_tiny_tts/frontend/tokenizer.py
 auth*.json
 
 # --- OS, Editor & Logs ---

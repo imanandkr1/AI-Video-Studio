@@ -14,6 +14,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from _studio_paths import detect_workspace_root  # noqa: E402
 from core_engine.backends.fast_ffmpeg import render_fast_ffmpeg  # noqa: E402
+from core_engine.core.audio_engine import resolve_sfx_dir  # noqa: E402
 from core_engine.core.ffmpeg_pipeline import (  # noqa: E402
     DEFAULT_FFMPEG,
     DEFAULT_FFPROBE,
@@ -67,6 +68,7 @@ def main() -> int:
             manifest_scenes=manifest,
             music=args.music,
             subtitles=args.subtitles,
+            sfx_dir=resolve_sfx_dir(None, ws),
             mlt_out=mlt_out,
             no_burn_subtitles=args.no_burn_subtitles,
             encoder_choice=args.encoder,

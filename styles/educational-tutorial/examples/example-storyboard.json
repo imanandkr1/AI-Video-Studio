@@ -9,7 +9,7 @@
   "target_duration_sec": 13,
   "language": "Hinglish",
   "hook": "Sirf do steps me apna Python AI video project validate aur render karna seekhein!",
-  "cta": "Aise coding tutorials ke liye our channel ko subscribe karein!",
+  "cta": "Aise coding tutorials ke liye hamare channel ko subscribe karein!",
   "scenes": [
     {
       "scene_id": "scene_01",
@@ -67,8 +67,8 @@
     {
       "scene_id": "scene_03",
       "section": "Tutorial Recap CTA",
-      "narration_text": "Aise coding tutorials ke liye our channel ko subscribe karein!",
-      "voiceover_text": "ऐसे coding tutorials के लिए our channel को subscribe करें!",
+      "narration_text": "Aise coding tutorials ke liye hamare channel ko subscribe karein!",
+      "voiceover_text": "ऐसे coding tutorials के लिए हमारे channel को subscribe करें!",
       "visual_prompt": "Checklist backdrop with emerald Tutorial outro CTA card",
       "visual_type": "graphic-card",
       "asset_path": "styles/educational-tutorial/assets/tutorial_ide_backdrop.png",

@@ -35,16 +35,24 @@ AI Video Studio included in this distribution:
   - `styles/educational-tutorial/assets/tutorial_ide_backdrop.png`
 
 This MIT License does NOT grant rights over, and does NOT alter the license of,
-any separately installed third-party software, libraries, fonts, external
-services, or voice models:
+any third-party software, bundled binaries/weights, libraries, fonts, external
+services, or voice models. All third-party components retain their own separate
+upstream licenses and attribution requirements:
 
-1. Required / optional Python packages (`Pillow`, `NumPy`, `edge-tts`, etc.)
+1. Required / optional Python packages (`Pillow`, `NumPy`, `onnxruntime`, `edge-tts`, etc.)
    are installed separately by the user under their respective licenses.
-2. External binaries (`FFmpeg`, `FFprobe`, `libx264`, `Rhubarb Lip Sync`,
-   `Shotcut`) are NOT bundled in this release and remain strictly governed by
-   their own upstream licenses (including GPL v2+/v3.0 where applicable).
-3. System and open-source font names referenced by styles are NOT bundled and
+2. External unbundled binaries (`FFmpeg`, `FFprobe`, `libx264`, `Shotcut`) are NOT
+   bundled in this release and remain strictly governed by their own upstream
+   licenses (including GPL v2+/v3.0 where applicable).
+3. Bundled Windows **Rhubarb Lip Sync `v1.14.0`** (`tools/rhubarb/`, including
+   `rhubarb.exe` and `res/`) IS included in this Windows release under its own
+   upstream **MIT License** and third-party notices preserved completely in
+   `tools/rhubarb/LICENSE.md` (`BSL-1.0`, `BSD-2/3`, CMU Flite `BSD-like`, `MIT`,
+   Unicode Data License, and `WTFPL v2`).
+4. System and open-source font names referenced by styles are NOT bundled and
    remain governed by Microsoft/Apple/upstream typography owners or SIL OFL.
-4. Text-to-Speech services and offline neural voice weights remain governed by
-   their upstream terms (see `VOICE-MODEL-LICENSES.md` and
-   `PUBLIC-RELEASE-CHECKLIST.md`).
+5. Bundled offline voice files in `voice-packs/indic-tiny-tts-hindi/` and any
+   optional/external Text-to-Speech services or weights remain strictly governed
+   by their own upstream licenses and attribution requirements (`CC BY 4.0`, `MIT`,
+   `Unicode-3.0` — see `voice-packs/indic-tiny-tts-hindi/VOICE-PACK-NOTICES.md`,
+   `THIRD_PARTY_NOTICES.md`, `VOICE-MODEL-LICENSES.md`, and `PUBLIC-RELEASE-CHECKLIST.md`).

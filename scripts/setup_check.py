@@ -27,15 +27,18 @@ from _studio_paths import (  # noqa: E402
     ALLOWED_STYLE_IDS,
     REFERENCES_DIR,
     SKILL_ROOT,
+    VOICE_PACKS_DIR,
     detect_workspace_root,
     ensure_utf8_stdio,
     resolve_executable,
 )
 
-MIN_PYTHON = (3, 10)
+MIN_PYTHON = (3, 11)
 MIN_FREE_DISK_GB = 1.5
 CRITICAL_FREE_DISK_GB = 0.25
 STATE_REL_PATH = Path(".ai-video-studio") / "setup-state.json"
+DEFAULT_INDIC_TINY_DIR = VOICE_PACKS_DIR / "indic-tiny-tts-hindi"
+SKILL_VERSION = "1.0.3"
 
 REQUIRED_FOLDERS = (
     "01-Research",
@@ -69,6 +72,10 @@ def _sanitized_source_label(path: Path, env_key: str, workspace: Path) -> str:
         except OSError:
             pass
     try:
+        if path.resolve().is_relative_to((SKILL_ROOT / "tools" / "rhubarb").resolve()):
+            return "skill:tools/rhubarb"
+        if path.resolve().is_relative_to((SKILL_ROOT / "tools").resolve()):
+            return "skill:tools"
         if path.resolve().is_relative_to((SKILL_ROOT / "bin").resolve()):
             return "skill:bin"
         if path.resolve().is_relative_to((workspace / "tools").resolve()):
@@ -144,13 +151,14 @@ def _probe_ffmpeg_encoders(ffmpeg_exe: Path) -> dict[str, object]:
 def _candidate_python_interpreters(workspace: Path) -> list[Path]:
     """Return deduplicated list of existing candidate Python interpreters."""
     raw: list[Path] = [Path(sys.executable)]
-    for env_key in ("VOICE_ENV_PYTHON", "MITHI_ENV_PYTHON"):
+    for env_key in ("INDIC_TINY_ENV_PYTHON", "VOICE_ENV_PYTHON", "MITHI_ENV_PYTHON"):
         v = os.environ.get(env_key, "").strip()
         if v:
             raw.append(Path(v).expanduser())
-    for venv_name in (".venv", "venv"):
-        raw.append(workspace / venv_name / "Scripts" / "python.exe")
-        raw.append(workspace / venv_name / "bin" / "python")
+    for base in (workspace, SKILL_ROOT):
+        for venv_name in (".venv", "venv"):
+            raw.append(base / venv_name / "Scripts" / "python.exe")
+            raw.append(base / venv_name / "bin" / "python")
 
     seen: set[Path] = set()
     ordered: list[Path] = []
@@ -167,11 +175,19 @@ def _candidate_python_interpreters(workspace: Path) -> list[Path]:
 
 def _probe_python_packages(py_exe: Path) -> dict[str, object]:
     """Actually verify Python version and package importability/versions in target interpreter."""
+    pkg_pairs = (
+        ("PIL", "Pillow"),
+        ("numpy", "numpy"),
+        ("onnxruntime", "onnxruntime"),
+        ("edge_tts", "edge-tts"),
+        ("kokoro_onnx", "kokoro-onnx"),
+        ("piper", "piper-tts"),
+    )
     if py_exe.resolve() == Path(sys.executable).resolve():
         ver = f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
         ok_ver = (sys.version_info.major, sys.version_info.minor) >= MIN_PYTHON
         pkgs: dict[str, str | None] = {}
-        for mod_name, dist_name in (("PIL", "Pillow"), ("numpy", "numpy"), ("edge_tts", "edge-tts"), ("kokoro_onnx", "kokoro-onnx"), ("piper", "piper-tts")):
+        for mod_name, dist_name in pkg_pairs:
             if importlib.util.find_spec(mod_name) is not None:
                 try:
                     importlib.import_module(mod_name)
@@ -189,7 +205,7 @@ def _probe_python_packages(py_exe: Path) -> dict[str, object]:
         "import importlib, importlib.metadata, json, sys;"
         "res={'version': f'{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}',"
         f"'meets_minimum': tuple(sys.version_info[:2]) >= {MIN_PYTHON}, 'packages': {{}} }};"
-        "pairs=[('PIL','Pillow'),('numpy','numpy'),('edge_tts','edge-tts'),('kokoro_onnx','kokoro-onnx'),('piper','piper-tts')];\n"
+        "pairs=[('PIL','Pillow'),('numpy','numpy'),('onnxruntime','onnxruntime'),('edge_tts','edge-tts'),('kokoro_onnx','kokoro-onnx'),('piper','piper-tts')];\n"
         "for m,d in pairs:\n"
         "  try:\n"
         "    importlib.import_module(m)\n"
@@ -204,13 +220,57 @@ def _probe_python_packages(py_exe: Path) -> dict[str, object]:
             return json.loads(out.strip().splitlines()[-1])
         except json.JSONDecodeError:
             pass
-    return {"version": None, "meets_minimum": False, "packages": {"Pillow": None, "numpy": None, "edge-tts": None, "kokoro-onnx": None, "piper-tts": None}}
+    return {"version": None, "meets_minimum": False, "packages": {d: None for _, d in pkg_pairs}}
+
+
+def _probe_indic_tiny_pack(profile: dict) -> dict[str, object]:
+    raw = str(profile.get("indic_tiny_models_dir") or "").strip() or os.environ.get("INDIC_TINY_MODELS_DIR", "").strip()
+    pack_dir = Path(raw).expanduser() if raw else DEFAULT_INDIC_TINY_DIR
+    required = (
+        "config.json",
+        "onnx/onnx_manifest.json",
+        "onnx/text_encoder.onnx",
+        "onnx/flow_decoder.onnx",
+        "onnx/vocoder.onnx",
+        "indic_tiny_tts/export/onnx_infer.py",
+        "indic_tiny_tts/textnorm/latin_v1.py",
+    )
+    missing = [rel for rel in required if not (pack_dir / rel).is_file()]
+    romanised_excluded = not (pack_dir / "indic_tiny_tts" / "textnorm" / "_data" / "romanised").exists()
+    uncertain_lexicons = (
+        "indic_tiny_tts/textnorm/_translit/lexicon/hi.tsv.gz",
+        "indic_tiny_tts/textnorm/_translit/lexicon/MANIFEST.json",
+        "indic_tiny_tts/textnorm/_data/caps_words.tsv",
+        "indic_tiny_tts/textnorm/_data/lexicon_tts_hi.tsv",
+        "indic_tiny_tts/textnorm/latin.py",
+        "indic_tiny_tts/textnorm/_lexsrc.py",
+        "indic_tiny_tts/textnorm/_caps_words.py",
+        "indic_tiny_tts/textnorm/en.py",
+        "indic_tiny_tts/frontend/en_infer.py",
+    )
+    uncertain_lexicons_excluded = all(not (pack_dir / rel).exists() for rel in uncertain_lexicons)
+    ready = pack_dir.is_dir() and not missing and romanised_excluded and uncertain_lexicons_excluded
+    return {
+        "pack_id": "indic-tiny-tts-hindi",
+        "voices": ["hi_M", "hi_F"],
+        "ready": ready,
+        "status": "READY" if ready else "MISSING",
+        "missing": missing,
+        "romanised_excluded": romanised_excluded,
+        "uncertain_lexicons_excluded": uncertain_lexicons_excluded,
+    }
 
 
 def _check_tts_engine_and_models(workspace: Path, profile: dict, voice_pkgs: dict[str, str | None], override_mode: str | None) -> dict[str, object]:
-    engine = (override_mode or str(profile.get("engine") or "edge-tts")).strip().lower()
+    engine = (override_mode or str(profile.get("engine") or "indic-tiny-tts")).strip().lower()
     approved = bool(profile.get("approved_by_user", False))
     default_voice = str(profile.get("default_voice") or "").strip()
+
+    pack_info = _probe_indic_tiny_pack(profile)
+    onnx_ready = bool(voice_pkgs.get("onnxruntime") and voice_pkgs.get("numpy"))
+    bundled_status = str(pack_info["status"])
+    runtime_status = "READY" if onnx_ready else "MISSING"
+    offline_mode_status = "AVAILABLE" if (pack_info["ready"] and onnx_ready) else "UNAVAILABLE"
 
     def _dir_ready(env_key: str, profile_key: str, default_sub: Path, required_files: tuple[str, ...]) -> bool:
         raw = str(profile.get(profile_key) or "").strip() or os.environ.get(env_key, "").strip()
@@ -220,7 +280,11 @@ def _check_tts_engine_and_models(workspace: Path, profile: dict, voice_pkgs: dic
     engine_ok = False
     model_ok = False
     note = ""
-    if engine == "edge-tts":
+    if engine == "indic-tiny-tts":
+        engine_ok = onnx_ready
+        model_ok = bool(pack_info["ready"])
+        note = "Bundled offline Hindi ONNX (hi_M, hi_F; CC-BY-4.0 acoustic + MIT Vocos + MIT latin-v1 + Unicode-3.0 CLDR DAYPART)"
+    elif engine == "edge-tts":
         engine_ok = bool(voice_pkgs.get("edge-tts"))
         model_ok = engine_ok
         note = "Online neural TTS (review Microsoft Edge service terms before commercial monetization)"
@@ -255,6 +319,12 @@ def _check_tts_engine_and_models(workspace: Path, profile: dict, voice_pkgs: dic
         "configured_engine": engine,
         "engine_available": engine_ok,
         "model_ready": model_ok,
+        "bundled_voice": pack_info["pack_id"],
+        "bundled_voice_status": bundled_status,
+        "bundled_romanised_excluded": pack_info["romanised_excluded"],
+        "bundled_uncertain_lexicons_excluded": pack_info["uncertain_lexicons_excluded"],
+        "runtime_dependency_status": runtime_status,
+        "offline_mode_status": offline_mode_status,
         "voice_approved": approved and bool(default_voice),
         "approval_status": status,
         "note": note,
@@ -288,14 +358,14 @@ def _check_workspace_permissions_and_disk(workspace: Path) -> dict[str, object]:
 
 def run_lightweight_check(workspace: Path, state: dict, style_id: str | None = None) -> dict | None:
     """Fast check against saved setup-state.json; returns updated report if valid, else None to force full check."""
-    if not state.get("setup_completed") or state.get("skill_version") != "1.0.2":
+    if not state.get("setup_completed") or state.get("skill_version") != SKILL_VERSION:
         return None
 
     py_now = f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
     cached_py = state.get("python", {}).get("version")
     py_matches_active = py_now == cached_py
 
-    # Check active interpreter packages in-process first (sub-millisecond), else probe workspace venvs
+    # Check active interpreter packages in-process first (sub-millisecond), else probe workspace/skill venvs
     pkgs_ok = (importlib.util.find_spec("PIL") is not None) and (importlib.util.find_spec("numpy") is not None)
     if not pkgs_ok:
         for cand in _candidate_python_interpreters(workspace):
@@ -322,6 +392,16 @@ def run_lightweight_check(workspace: Path, state: dict, style_id: str | None = N
 
     profile_path = REFERENCES_DIR / "voice-profile.json"
     profile = json.loads(profile_path.read_text(encoding="utf-8")) if profile_path.is_file() else {}
+    pack_info = _probe_indic_tiny_pack(profile)
+    onnx_ok = bool(state.get("packages", {}).get("onnxruntime")) or importlib.util.find_spec("onnxruntime") is not None
+    if not onnx_ok:
+        for cand in _candidate_python_interpreters(workspace):
+            if cand.resolve() == Path(sys.executable).resolve():
+                continue
+            rc, _, _ = _run_probe([str(cand), "-B", "-c", "import onnxruntime, numpy"], timeout=6)
+            if rc == 0:
+                onnx_ok = True
+                break
     voice_approved = bool(profile.get("approved_by_user", False)) and bool(str(profile.get("default_voice") or "").strip())
 
     ws_chk = _check_workspace_permissions_and_disk(workspace)
@@ -334,6 +414,20 @@ def run_lightweight_check(workspace: Path, state: dict, style_id: str | None = N
     refreshed["reused_existing"] = True
     refreshed["workspace_writable"] = ws_chk["writable"]
     refreshed["free_disk_gb"] = ws_chk["free_gb"]
+    cfg_engine = str(profile.get("engine") or "indic-tiny-tts").strip().lower()
+    if refreshed["tts"].get("configured_engine") != cfg_engine:
+        return None
+    cached_onnx = bool(state.get("packages", {}).get("onnxruntime"))
+    if cfg_engine == "indic-tiny-tts" and onnx_ok != cached_onnx:
+        return None
+    if cfg_engine == "indic-tiny-tts":
+        refreshed["tts"]["engine_available"] = onnx_ok
+        refreshed["tts"]["model_ready"] = bool(pack_info["ready"])
+    refreshed["tts"]["bundled_voice_status"] = pack_info["status"]
+    refreshed["tts"]["bundled_romanised_excluded"] = pack_info["romanised_excluded"]
+    refreshed["tts"]["bundled_uncertain_lexicons_excluded"] = pack_info["uncertain_lexicons_excluded"]
+    refreshed["tts"]["runtime_dependency_status"] = "READY" if (onnx_ok and pkgs_ok) else "MISSING"
+    refreshed["tts"]["offline_mode_status"] = "AVAILABLE" if (pack_info["ready"] and onnx_ok) else "UNAVAILABLE"
     refreshed["tts"]["voice_approved"] = voice_approved
     refreshed["tts"]["approval_status"] = (
         "READY" if (refreshed["tts"].get("engine_available") and refreshed["tts"].get("model_ready") and voice_approved)
@@ -434,9 +528,9 @@ def run_full_check(workspace: Path, style_id: str | None = None, override_tts: s
     if not py_ok:
         recommendations.append({
             "category": "REQUIRED",
-            "item": "Python >= 3.10",
+            "item": "Python >= 3.11 (required by onnxruntime 1.32.0; verified on Windows Python 3.14.2 & 3.14.10; 3.11–3.13 untested)",
             "status": "FAILED",
-            "fix": "Install Python 3.10+ from https://www.python.org/downloads/ (check 'Add Python to PATH').",
+            "fix": "Install Python 3.11–3.14 from https://www.python.org/downloads/ (check 'Add Python to PATH'; verified on Windows 3.14.2 & 3.14.10).",
         })
     if not req_pkgs_ok:
         missing_list = [k for k in ("Pillow", "numpy") if not pkgs.get(k)]
@@ -468,11 +562,20 @@ def run_full_check(workspace: Path, style_id: str | None = None, override_tts: s
             "fix": "Download from https://github.com/DanielSWolf/rhubarb-lip-sync/releases and add to PATH or set `RHUBARB_EXE` (Styles 1, 2, 4 work without it).",
         })
     if tts_info["approval_status"] != "READY":
-        fix_tts = (
-            "Install TTS package (`python -m pip install edge-tts`) after user confirmation, or configure offline Mithi/Kokoro or `--mode custom` WAVs."
-            if not tts_info["engine_available"]
-            else "Stage 3 will run a voice audition and wait for explicit VOICE APPROVED."
-        )
+        if tts_info["configured_engine"] == "indic-tiny-tts" and not tts_info["model_ready"]:
+            fix_tts = "Bundled voice pack voice-packs/indic-tiny-tts-hindi is incomplete; re-extract the release archive."
+        elif tts_info["configured_engine"] == "indic-tiny-tts" and not tts_info["engine_available"]:
+            fix_tts = (
+                "Ask viewer approval, then install onnxruntime>=1.17.0 (MIT License; v1.32.0 requires Python >=3.11; verified on Windows 3.14.2 & 3.14.10): "
+                "`python scripts/setup_check.py --tts-mode indic-tiny-tts --install-python-deps --confirm-install` "
+                "(or use `--mode custom` WAV recordings)."
+            )
+        elif not tts_info["engine_available"]:
+            fix_tts = (
+                "Install TTS package (`python -m pip install edge-tts`) after user confirmation, or use bundled `indic-tiny-tts` / `--mode custom` WAVs."
+            )
+        else:
+            fix_tts = "Stage 3 will run a voice audition and wait for explicit VOICE APPROVED."
         recommendations.append({
             "category": "FEATURE-SPECIFIC",
             "item": f"TTS Voice ({tts_info['configured_engine']})",
@@ -481,8 +584,8 @@ def run_full_check(workspace: Path, style_id: str | None = None, override_tts: s
         })
 
     state_payload = {
-        "schema_version": "1.0.2",
-        "skill_version": "1.0.2",
+        "schema_version": SKILL_VERSION,
+        "skill_version": SKILL_VERSION,
         "check_mode": "full",
         "setup_completed": mandatory_ready,
         "overall_status": overall,
@@ -565,7 +668,7 @@ def save_setup_state(workspace: Path, payload: dict) -> Path:
     return state_path
 
 
-def install_python_deps(workspace: Path, include_edge_tts: bool = True) -> tuple[bool, str]:
+def install_python_deps(workspace: Path, tts_mode: str | None = None) -> tuple[bool, str]:
     """Permission-gated installer for missing Python deps using pip, reusing existing compatible envs."""
     candidates = _candidate_python_interpreters(workspace)
     py_exe = candidates[0]
@@ -582,12 +685,18 @@ def install_python_deps(workspace: Path, include_edge_tts: bool = True) -> tuple
             except (OSError, ValueError):
                 pass
 
+    profile_path = REFERENCES_DIR / "voice-profile.json"
+    profile = json.loads(profile_path.read_text(encoding="utf-8")) if profile_path.is_file() else {}
+    target_tts = (tts_mode or str(profile.get("engine") or "indic-tiny-tts")).strip().lower()
+
     needed: list[str] = []
     if not merged_pkgs.get("Pillow"):
         needed.append("pillow>=10.0.0")
     if not merged_pkgs.get("numpy"):
         needed.append("numpy>=1.24.0")
-    if include_edge_tts and not merged_pkgs.get("edge-tts"):
+    if target_tts == "indic-tiny-tts" and not merged_pkgs.get("onnxruntime"):
+        needed.append("onnxruntime>=1.17.0")
+    if target_tts == "edge-tts" and not merged_pkgs.get("edge-tts"):
         needed.append("edge-tts>=6.1.0")
 
     if not needed:
@@ -599,7 +708,12 @@ def install_python_deps(workspace: Path, include_edge_tts: bool = True) -> tuple
         return False, f"pip install failed (exit {proc.returncode}): {(proc.stderr or proc.stdout).strip()[-500:]}"
 
     post = _probe_python_packages(py_exe)["packages"]
-    still_missing = [pkg for pkg in ("Pillow", "numpy") if not post.get(pkg)]
+    required_post = ["Pillow", "numpy"]
+    if target_tts == "indic-tiny-tts":
+        required_post.append("onnxruntime")
+    elif target_tts == "edge-tts":
+        required_post.append("edge-tts")
+    still_missing = [pkg for pkg in required_post if not post.get(pkg)]
     if still_missing:
         return False, f"Verification failed after install; still cannot import: {still_missing}"
     return True, f"Installed and verified packages: {', '.join(needed)}"
@@ -612,16 +726,20 @@ def print_viewer_report(report: dict, state_path: Path, show_styles: bool = True
     enc = tools["encoders"]
     tts = report["tts"]
 
-    print(f"=== AI Video Studio v1.0.2 - System Check ({report['check_mode'].upper()}) ===")
+    print(f"=== AI Video Studio v{SKILL_VERSION} - System Check ({report['check_mode'].upper()}) ===")
     print(f"OS / Platform   : {os_i['system']} {os_i['release']} ({os_i['machine']})")
     print(f"Python          : [{('READY' if py_i['meets_minimum'] else 'FAILED')}] Python {py_i['version']} ({py_i['source']})")
     print(f"Core Packages   : [{report['required_packages_status']}] Pillow={report['packages'].get('Pillow') or 'MISSING'} | numpy={report['packages'].get('numpy') or 'MISSING'}")
     print(f"FFmpeg          : [{tools['ffmpeg']['status']}] version={tools['ffmpeg']['version'] or 'N/A'} ({tools['ffmpeg']['source']})")
     print(f"FFprobe         : [{tools['ffprobe']['status']}] version={tools['ffprobe']['version'] or 'N/A'} ({tools['ffprobe']['source']})")
     print(f"Encoders (H264) : h264_qsv=[{enc.get('h264_qsv')}] | libx264=[{enc.get('libx264')}] -> active={enc.get('active_h264') or 'NONE'}")
-    print(f"Rhubarb LipSync : [{tools['rhubarb']['status']}] (Animated Storytelling character lip sync)")
+    rh_desc = f"version={tools['rhubarb']['version']} ({tools['rhubarb']['source']})" if tools["rhubarb"].get("version") else "Animated Storytelling character lip sync"
+    print(f"Rhubarb LipSync : [{tools['rhubarb']['status']}] ({rh_desc})")
     print(f"Shotcut Editor  : [{tools['shotcut']['status']}] (.mlt timeline review)")
-    print(f"Voice / TTS     : [{tts['approval_status']}] engine={tts['configured_engine']} | edge-tts={report['packages'].get('edge-tts') or 'not installed'}")
+    print(f"Bundled Voice   : [{tts.get('bundled_voice_status', 'MISSING')}] indic-tiny-tts-hindi (hi_M, hi_F | rev 0ec94473)")
+    print(f"Voice Runtime   : [{tts.get('runtime_dependency_status', 'MISSING')}] onnxruntime={report['packages'].get('onnxruntime') or 'MISSING'} | numpy={report['packages'].get('numpy') or 'MISSING'}")
+    print(f"Offline Mode    : [{tts.get('offline_mode_status', 'UNAVAILABLE')}]")
+    print(f"Voice / TTS     : [{tts['approval_status']}] engine={tts['configured_engine']} | edge-tts={report['packages'].get('edge-tts') or 'optional'}")
     print(f"Workspace Disk  : [{report['disk_status']}] writable={report['workspace_writable']} | free={report['free_disk_gb']} GB")
     print(f"Setup State     : {state_path}")
     print(f"\nOVERALL SETUP STATUS: [{report['overall_status']}]")
@@ -652,7 +770,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="AI Video Studio first-run system check & setup verification.")
     parser.add_argument("--workspace", type=Path, default=None, help="Target user project workspace (outside Skill folder)")
     parser.add_argument("--style", default=None, choices=list(ALLOWED_STYLE_IDS), help="Optional target style check (e.g. animated_storytelling)")
-    parser.add_argument("--tts-mode", default=None, choices=["edge-tts", "mithi", "kokoro", "piper", "custom"], help="Check specific TTS engine")
+    parser.add_argument("--tts-mode", default=None, choices=["indic-tiny-tts", "edge-tts", "mithi", "kokoro", "piper", "custom"], help="Check specific TTS engine")
     parser.add_argument("--check-setup", "--force", dest="force", action="store_true", help="Force full check ignoring cached setup-state.json (/check-setup)")
     parser.add_argument("--install-python-deps", action="store_true", help="Install missing Python packages (requires --confirm-install or interactive approval)")
     parser.add_argument("--confirm-install", action="store_true", help="Explicit user approval to install missing Python dependencies")
@@ -675,7 +793,7 @@ def main() -> int:
             else:
                 print(msg)
             return 2
-        ok, msg = install_python_deps(workspace)
+        ok, msg = install_python_deps(workspace, tts_mode=args.tts_mode)
         if not ok:
             print(f"[FAILED] {msg}")
             return 1

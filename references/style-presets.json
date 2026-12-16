@@ -1,5 +1,5 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "skill_name": "ai-video-studio",
   "target_format": {
     "name": "YouTube Shorts",
@@ -97,6 +97,7 @@
       "sfx_profile": {
         "opening": "doc_sub_boom",
         "transition": "cinematic_whoosh",
+        "accent": "quill_write_soft",
         "outro": "warm_chime_cta",
         "music_gain": 0.16
       },
@@ -287,7 +288,7 @@
     "educational_tutorial": {
       "id": "educational_tutorial",
       "style_number": 4,
-      "skill_name": "style-educational-tutorial",
+      "skill_name": "educational-tutorial",
       "name": "Educational Tutorial",
       "short_label": "Faceless Step-by-Step Software & Code Walkthrough",
       "description": "Crystal-clear faceless step-by-step tutorial presentation featuring sharp screenshot/screen-clip focus, progressive UI highlight rings with cursor-click animation, dark IDE terminal/code cards, zero grain or camera shake, and low-volume non-distracting voice-first mix.",

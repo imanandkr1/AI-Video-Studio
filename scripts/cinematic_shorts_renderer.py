@@ -12,8 +12,9 @@ CORE_SCRIPTS = Path(__file__).resolve().parent
 if str(CORE_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(CORE_SCRIPTS))
 
+from _studio_paths import detect_workspace_root  # noqa: E402
 from core_engine.backends.frame_compositor import DEFAULT_RHUBARB_EXE, render_composited  # noqa: E402
-from core_engine.core.audio_engine import DEFAULT_SFX_DIR, ensure_sfx_bank  # noqa: E402
+from core_engine.core.audio_engine import ensure_sfx_bank, resolve_sfx_dir  # noqa: E402
 from core_engine.core.ffmpeg_pipeline import DEFAULT_FFMPEG, DEFAULT_FFPROBE  # noqa: E402
 from core_engine.core.timeline import load_style_config  # noqa: E402
 from core_engine.modules.cinematic_fx import AtmosphereLayer, ColorGradeEngine, apply_transition  # noqa: E402
@@ -30,7 +31,8 @@ def main() -> int:
     parser.add_argument("--music", type=Path, default=None)
     parser.add_argument("--subtitles", type=Path, default=None)
     parser.add_argument("--rhubarb-json", type=Path, default=None)
-    parser.add_argument("--sfx-dir", type=Path, default=DEFAULT_SFX_DIR)
+    parser.add_argument("--sfx-dir", type=Path, default=None)
+    parser.add_argument("--workspace", type=Path, default=None)
     parser.add_argument("--character", type=Path, default=None)
     parser.add_argument("--out-mp4", required=True, type=Path)
     parser.add_argument("--mlt-out", type=Path, default=None)
@@ -44,6 +46,10 @@ def main() -> int:
     sb = json.loads(args.storyboard.read_text(encoding="utf-8"))
     timings = json.loads(args.timings.read_text(encoding="utf-8"))
     preset = load_style_config(args.style)
+    sb_res = args.storyboard.expanduser().resolve()
+    ws = args.workspace.expanduser().resolve() if args.workspace else (
+        detect_workspace_root(None, storyboard_path=sb_res) if sb_res.parent.name == "04-Storyboards" else None
+    )
     tmp_dir = args.out_mp4.parent / f".tmp_{args.out_mp4.stem}_cinematic"
 
     try:
@@ -58,10 +64,11 @@ def main() -> int:
             voiceover=args.voiceover,
             music=args.music,
             subtitles=args.subtitles,
-            sfx_dir=args.sfx_dir,
+            sfx_dir=resolve_sfx_dir(args.sfx_dir, ws),
             mlt_out=args.mlt_out,
             encoder_choice=args.encoder,
             max_sec=args.max_sec,
+            workspace=ws,
             ffmpeg=args.ffmpeg,
             ffprobe=args.ffprobe,
             rhubarb_exe=args.rhubarb,

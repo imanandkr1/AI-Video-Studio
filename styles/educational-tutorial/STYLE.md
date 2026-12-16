@@ -22,6 +22,11 @@
 - **Color Grade (`slate_tutorial_crisp`):** Clean crisp slate (`contrast: 1.08`, bright cool highlights `[230, 244, 255]`, subtle HUD backdrop grid).
 - **Audio Mix:** Voice-first low music floor (`music_gain: 0.10`) with crisp `ui_pop_crisp` step feedback cues.
 
+## Verified Scope & Limitations (v1.0.3)
+
+- **Tested Capabilities:** Verified end-to-end with bundled starter assets (`tutorial_ui_screen.png` & `tutorial_ide_backdrop.png`), `ui_focus_highlight` spotlight click rings, progressive `code_terminal` cards, zero-shake/zero-blur `slate_tutorial_crisp` grading, and voice-first `-14 LUFS` mix (`1080x1920 @ 30fps`).
+- **Limitations:** Real app walkthroughs beyond starter mockups require user-supplied screenshots or screen clips; `h264_qsv` hardware encode was tested (`libx264` fallback probed ready, not forced).
+
 ## Quick Render Command
 
 ```bash

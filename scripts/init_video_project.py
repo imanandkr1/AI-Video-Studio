@@ -72,10 +72,27 @@ def init_project(
     language: str,
     project_id: str,
     overwrite: bool,
+    style: str | None = None,
 ) -> Path:
     """Create per-project directories and pipeline_state.json safely."""
     if not workspace.is_dir():
         raise FileNotFoundError(f"Workspace root not found: {workspace}")
+
+    style_meta: dict[str, object] = {}
+    if style:
+        from style_director import load_presets, resolve_workflow_selection
+
+        catalog = load_presets()["presets"]
+        sel = resolve_workflow_selection(style, catalog)
+        if sel["status"] != "SELECTED":
+            raise ValueError(str(sel["message"]))
+        pid = str(sel["preset_id"])
+        style_meta = {
+            "visual_style_preset": pid,
+            "style_number": int(sel["style_number"]),
+            "style_name": str(sel["style_name"]),
+            "style_dir": str(catalog[pid].get("style_dir", f"styles/{sel['style_slug']}")),
+        }
 
     project_dirs = [
         workspace / "05-Visual-Assets" / "Images" / project_id,
@@ -104,6 +121,7 @@ def init_project(
         "resolution": resolution,
         "fps": 30,
         "language": language,
+        **style_meta,
         "created_at": datetime.now().isoformat(timespec="seconds"),
         "workspace": str(workspace),
         "expected_outputs": {
@@ -139,6 +157,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--language", default="Hinglish")
     parser.add_argument("--project-id", default=None, help="Optional custom project ID.")
     parser.add_argument("--workspace", type=Path, default=detect_workspace_root())
+    parser.add_argument("--style", default=None, help="Optional workflow selection (1-4, exact name, natural language, or preset ID)")
     parser.add_argument("--overwrite", action="store_true")
     return parser.parse_args()
 
@@ -155,6 +174,7 @@ def main() -> int:
             language=args.language,
             project_id=project_id,
             overwrite=args.overwrite,
+            style=args.style,
         )
         data = json.loads(state_file.read_text(encoding="utf-8"))
         print(f"[OK] Project initialized: {project_id}")

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -12,9 +13,10 @@ CORE_PKG_PARENT = Path(__file__).resolve().parent
 if str(CORE_PKG_PARENT) not in sys.path:
     sys.path.insert(0, str(CORE_PKG_PARENT))
 
+from _studio_paths import detect_workspace_root  # noqa: E402
 from core_engine.backends.fast_ffmpeg import render_fast_ffmpeg  # noqa: E402
 from core_engine.backends.frame_compositor import DEFAULT_RHUBARB_EXE, render_composited  # noqa: E402
-from core_engine.core.audio_engine import DEFAULT_SFX_DIR  # noqa: E402
+from core_engine.core.audio_engine import resolve_sfx_dir as _resolve_sfx_dir  # noqa: E402
 from core_engine.core.ffmpeg_pipeline import DEFAULT_FFMPEG, DEFAULT_FFPROBE  # noqa: E402
 from core_engine.core.timeline import load_style_config  # noqa: E402
 
@@ -55,7 +57,7 @@ def main() -> int:
     ap.add_argument("--voiceover", type=Path, default=None, help="Override master voiceover WAV")
     ap.add_argument("--music", type=Path, default=None, help="Optional background music WAV")
     ap.add_argument("--subtitles", type=Path, default=None, help="Optional ASS subtitle path for burn-in")
-    ap.add_argument("--sfx-dir", type=Path, default=DEFAULT_SFX_DIR, help="Sound effects bank directory")
+    ap.add_argument("--sfx-dir", type=Path, default=None, help="Sound effects bank directory")
     ap.add_argument("--out-mp4", "--output", dest="out_mp4", required=True, type=Path, help="Output MP4 file path")
     ap.add_argument("--mlt-out", type=Path, default=None, help="Optional Shotcut .mlt project path")
     ap.add_argument("--tmp-dir", type=Path, default=None, help="Optional temporary staging folder")
@@ -71,16 +73,26 @@ def main() -> int:
 
     storyboard = json.loads(args.storyboard.read_text(encoding="utf-8"))
     timings = json.loads(args.timings.read_text(encoding="utf-8"))
-    manifest_scenes = None
+    sb_res = args.storyboard.expanduser().resolve()
+    eff_workspace = args.workspace.expanduser().resolve() if args.workspace else (
+        detect_workspace_root(None, storyboard_path=sb_res) if sb_res.parent.name == "04-Storyboards" else None
+    )
+
+    explicit_manifest_scenes = None
     if args.manifest and args.manifest.is_file():
-        manifest_scenes = json.loads(args.manifest.read_text(encoding="utf-8")).get("scenes", [])
+        explicit_manifest_scenes = json.loads(args.manifest.read_text(encoding="utf-8")).get("scenes", [])
+    manifest_scenes = explicit_manifest_scenes
+    if manifest_scenes is None and eff_workspace is not None:
+        auto_manifest = eff_workspace / "09-Video-Projects" / str(storyboard.get("project_id", "")) / "visual_manifest.json"
+        if auto_manifest.is_file():
+            manifest_scenes = json.loads(auto_manifest.read_text(encoding="utf-8")).get("scenes", [])
 
     style_val = args.style.strip() or str(storyboard.get("visual_style", "")).strip()
     use_fast = _should_use_fast_backend(
         args.mode,
         storyboard,
         args.style.strip() or None,
-        manifest_scenes,
+        explicit_manifest_scenes,
         args.character,
         args.rhubarb_json,
     )
@@ -106,12 +118,12 @@ def main() -> int:
                 voiceover=args.voiceover,
                 music=args.music,
                 subtitles=args.subtitles,
-                sfx_dir=args.sfx_dir,
+                sfx_dir=_resolve_sfx_dir(args.sfx_dir, eff_workspace),
                 mlt_out=args.mlt_out,
                 no_burn_subtitles=args.no_burn_subtitles,
                 encoder_choice=args.encoder,
                 max_sec=args.max_sec,
-                workspace=args.workspace,
+                workspace=eff_workspace,
                 ffmpeg=args.ffmpeg,
                 ffprobe=args.ffprobe,
             )
@@ -128,12 +140,12 @@ def main() -> int:
                 voiceover=args.voiceover,
                 music=args.music,
                 subtitles=args.subtitles,
-                sfx_dir=args.sfx_dir,
+                sfx_dir=_resolve_sfx_dir(args.sfx_dir, eff_workspace),
                 mlt_out=args.mlt_out,
                 no_burn_subtitles=args.no_burn_subtitles,
                 encoder_choice=args.encoder,
                 max_sec=args.max_sec,
-                workspace=args.workspace,
+                workspace=eff_workspace,
                 ffmpeg=args.ffmpeg,
                 ffprobe=args.ffprobe,
                 rhubarb_exe=args.rhubarb_exe,

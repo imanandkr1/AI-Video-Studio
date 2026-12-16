@@ -79,8 +79,9 @@ def generate_graphic_card(
     section: str,
     headline: str,
     topic_title: str,
+    backdrop_only: bool = False,
 ) -> None:
-    """Render a clean stylized dark-gradient slide card with centered headline."""
+    """Render a stylized dark-gradient slide card, or clean text-free backdrop when overlays/presenters share the frame."""
     top_rgb, bot_rgb, accent = PALETTES[(scene_index - 1) % len(PALETTES)]
     img = draw_gradient(width, height, top_rgb, bot_rgb)
     draw = ImageDraw.Draw(img)
@@ -94,23 +95,25 @@ def generate_graphic_card(
     font_badge = load_font(FONT_CANDIDATES_BOLD, badge_size)
     font_sub = load_font(FONT_CANDIDATES_REG, sub_size)
 
-    # Top accent bar & section pill
-    draw.rectangle([(pad, int(height * 0.14)), (pad + 120, int(height * 0.14) + 8)], fill=accent)
-    draw.text((pad, int(height * 0.17)), f"{section.upper()}  |  SCENE {scene_index}/{total_scenes}", font=font_badge, fill=accent)
+    if not backdrop_only:
+        # Top accent bar & section pill
+        draw.rectangle([(pad, int(height * 0.14)), (pad + 120, int(height * 0.14) + 8)], fill=accent)
+        draw.text((pad, int(height * 0.17)), f"{section.upper()}  |  SCENE {scene_index}/{total_scenes}", font=font_badge, fill=accent)
 
-    # Wrapped main headline
-    wrap_chars = 24 if width >= height else 16
-    lines = textwrap.wrap(headline.strip(), width=wrap_chars)[:4]
-    y_cursor = int(height * 0.34)
-    line_gap = int(title_size * 1.32)
-    for line in lines:
-        draw.text((pad + 3, y_cursor + 3), line, font=font_title, fill=(8, 10, 20))
-        draw.text((pad, y_cursor), line, font=font_title, fill=(246, 248, 255))
-        y_cursor += line_gap
+        # Wrapped main headline
+        wrap_chars = 24 if width >= height else 16
+        lines = textwrap.wrap(headline.strip(), width=wrap_chars)[:4]
+        y_cursor = int(height * 0.34)
+        line_gap = int(title_size * 1.32)
+        for line in lines:
+            draw.text((pad + 3, y_cursor + 3), line, font=font_title, fill=(8, 10, 20))
+            draw.text((pad, y_cursor), line, font=font_title, fill=(246, 248, 255))
+            y_cursor += line_gap
 
-    # Bottom footer topic & progress indicator
+    # Subtle bottom frame border & progress bar (clean footer when backdrop_only=True)
     footer_y = int(height * 0.85)
-    draw.text((pad, footer_y), topic_title[:65], font=font_sub, fill=(210, 222, 240))
+    if not backdrop_only:
+        draw.text((pad, footer_y), topic_title[:65], font=font_sub, fill=(210, 222, 240))
     bar_w = width - (pad * 2)
     prog_w = int(bar_w * (scene_index / max(1, total_scenes)))
     draw.rectangle([(pad, footer_y + 46), (pad + bar_w, footer_y + 54)], fill=(45, 58, 86))
@@ -182,6 +185,7 @@ def main() -> int:
             source_kind = "normalized-image"
             print(f"[IMAGE]   {sid} -> {ready_png} (from {found.name})")
         else:
+            has_overlay_or_presenter = bool(scene.get("hybrid_overlay")) or str(scene.get("presenter_mode", "none")) in {"center", "pip", "fg_cutout"}
             generate_graphic_card(
                 dest=ready_png,
                 width=width,
@@ -191,6 +195,7 @@ def main() -> int:
                 section=scene.get("section", "Section"),
                 headline=scene.get("on_screen_text", sid),
                 topic_title=data.get("title", data.get("topic", project_id)),
+                backdrop_only=has_overlay_or_presenter,
             )
             source_kind = "generated-card"
             print(f"[CARD]    {sid} -> {ready_png}")
